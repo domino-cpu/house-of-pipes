@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>House of Pipes — Oregon's Most Trusted Smoke Shop</title>
+  <meta name="description" content="18 years. 26 locations. Oregon's most trusted smoke shop for premium glass, vapes, Puffco, and same-day delivery." />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="img/hop-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/main.css" />
+  <meta property="og:title" content="House of Pipes — Oregon's Most Trusted Smoke Shop" />
+  <meta property="og:description" content="26 locations across Oregon & Washington. Same-day delivery. Premium glass, vapes, Puffco & more since 2008." />
+  <meta property="og:image" content="https://house-of-pipes.vercel.app/img/og-image.png" />
+  <meta property="og:image:width" content="1536" />
+  <meta property="og:image:height" content="1024" />
+  <meta name="twitter:image" content="https://house-of-pipes.vercel.app/img/og-image.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://house-of-pipes.vercel.app/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "House of Pipes",
+    "description": "Oregon's most trusted vape and smoke shop. 18 years, 26 locations, same-day delivery.",
+    "url": "https://houseofpipes.com",
+    "telephone": "+1-971-356-6866",
+    "email": "info@houseofpipes.com",
+    "address": { "@type": "PostalAddress", "addressLocality": "Portland", "addressRegion": "OR", "addressCountry": "US" },
+    "priceRange": "$$",
+    "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.9", "reviewCount": "3159" }
+  }
+  </script>
+</head>
+<body class="no-scroll">
+
+<!-- ─── AGE GATE ─────────────────────────────────────────────────────── -->
+<div id="age-gate" class="age-gate">
+  <div class="age-gate__box">
+    <div class="age-gate__logo">
+      <img src="img/hop-logo.png" alt="House of Pipes" class="hop-logo" />
+    </div>
+    <div class="age-gate__divider"></div>
+    <h2 class="age-gate__title">Are you 21+?</h2>
+    <p class="age-gate__sub">You must be 21 years or older to enter this site. Please verify your age to continue.</p>
+    <div class="age-gate__btns">
+      <button id="age-yes" class="age-gate__yes">Yes, I'm 21+</button>
+      <button id="age-no" class="age-gate__no">No, Exit</button>
+    </div>
+    <p class="age-gate__legal">By entering this site you agree to our Terms of Service and Privacy Policy. Nicotine products are addictive.</p>
+  </div>
+</div>
+
+<!-- ─── ANNOUNCE BAR ──────────────────────────────────────────────────── -->
+<div class="bar">
+  <span class="bar__msg bar__msg--active">Same-day delivery in 10 locations &mdash; <a href="delivery.html">Order Now &rarr;</a></span>
+  <span class="bar__msg">Authorized Puffco Dealer &mdash; <a href="products.html">Shop Puffco &rarr;</a></span>
+  <span class="bar__msg">4.9&#9733; across 3,159 Google Reviews &mdash; <a href="#reviews">See Reviews &rarr;</a></span>
+</div>
+
+<!-- ─── NAV ──────────────────────────────────────────────────────────── -->
+<nav class="nav" id="nav">
+  <div class="wrap nav__inner">
+    <a href="index.html" class="nav__logo">
+      <img src="img/hop-logo.png" alt="House of Pipes" class="hop-logo" />
+    </a>
+    <ul class="nav__links">
+      <li><a href="products.html">Products</a></li>
+      <li><a href="locations.html">Locations</a></li>
+      <li><a href="delivery.html">Delivery</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+    <div class="nav__right">
+      <button class="nav__cart-btn" data-shop="main">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        Shop Now
+      </button>
+      <button class="nav__hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- ─── MOBILE NAV ────────────────────────────────────────────────────── -->
+<div class="mobile-nav" id="mobile-nav">
+  <ul class="mobile-nav__links">
+    <li><a href="products.html">Products</a></li>
+    <li><a href="locations.html">Locations</a></li>
+    <li><a href="delivery.html">Delivery</a></li>
+    <li><a href="about.html">About</a></li>
+  </ul>
+  <div class="mobile-nav__cta">
+    <button class="btn btn--primary" style="width:100%;justify-content:center;" data-shop="main">Shop Now</button>
+  </div>
+</div>
+
+<!-- ─── PAGE ──────────────────────────────────────────────────────────── -->
+<main class="page">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero__videos">
+      <video class="hero__video active" muted playsinline preload="auto">
+        <source src="img/hero-video-1.mp4" type="video/mp4" />
+      </video>
+      <video class="hero__video" muted playsinline preload="auto">
+        <source src="img/hero-video-2.mp4" type="video/mp4" />
+      </video>
+      <video class="hero__video" muted playsinline preload="auto">
+        <source src="img/hero-video-3.mp4" type="video/mp4" />
+      </video>
+    </div>
+    <div class="hero__fallback" style="display:none;position:absolute;inset:0;background:radial-gradient(ellipse at 60% 40%, #1a1208 0%, #090909 70%);"></div>
+    <div class="hero__overlay"></div>
+    <div class="hero__glow"></div>
+    <div class="hero__content">
+      <img
+        src="img/hop-logo.png"
+        alt="House of Pipes"
+        class="hero__logo reveal"
+      />
+      <p class="label reveal reveal-delay-1">Oregon's Most Trusted Smoke Shop Since 2008</p>
+      <h1 class="hero__headline reveal reveal-delay-2">
+        <em>Same-Day</em> Delivery<br />From <em>26</em> Locations.
+      </h1>
+      <p class="hero__sub reveal reveal-delay-3">Premium glass, vapes, Puffco, and more — delivered to your door across Oregon and Washington.</p>
+      <div class="hero__ctas reveal reveal-delay-4">
+        <button class="btn btn--primary" data-shop="main">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+          Shop Now
+        </button>
+        <a href="delivery.html" class="btn btn--ghost">Get It Delivered &rarr;</a>
+      </div>
+      <div class="hero__scroll reveal reveal-delay-4">
+        <span>Scroll</span>
+        <div class="hero__scroll-line"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUST BAR -->
+  <section class="trust reveal">
+    <div class="wrap">
+      <div class="trust__inner">
+        <div class="trust__item">
+          <span class="trust__num">18+</span>
+          <span class="trust__label">Years in Business</span>
+        </div>
+        <div class="trust__item">
+          <span class="trust__num">26</span>
+          <span class="trust__label">Locations</span>
+        </div>
+        <div class="trust__item">
+          <span class="trust__num">4.9★</span>
+          <span class="trust__label">Google Rating</span>
+        </div>
+        <div class="trust__item">
+          <span class="trust__num">10</span>
+          <span class="trust__label">Delivery Zones</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DELIVERY -->
+  <section class="delivery-section">
+    <div class="wrap">
+      <div class="delivery-section__header reveal">
+        <p class="label">Same-Day Delivery</p>
+        <h2>Order by 3PM.<br /><span class="text-accent">At Your Door</span><br />Today.</h2>
+        <div class="delivery-hook__badges reveal reveal-delay-1">
+          <span class="delivery-badge">&#10003; No minimum order</span>
+          <span class="delivery-badge">&#10003; 1&#8211;3 hour delivery</span>
+          <span class="delivery-badge">&#10003; 10 zones in OR &amp; WA</span>
+        </div>
+      </div>
+      <div class="delivery-zone-bar reveal reveal-delay-2">
+        <div class="delivery-zone-bar__left">
+          <p class="delivery-zone-bar__label">Now delivering to</p>
+          <div class="delivery-zone-bar__pills">
+            <span>Portland</span>
+            <span>Beaverton</span>
+            <span>Hillsboro</span>
+            <span>Gresham</span>
+            <span>Milwaukie</span>
+            <span>Salem</span>
+            <span>Seaside</span>
+            <span>Vancouver WA</span>
+            <span>Wilsonville</span>
+            <span class="delivery-zone-bar__pill--more">+ more</span>
+          </div>
+        </div>
+        <a href="delivery.html" class="delivery-zone-bar__cta">
+          See All Delivery Zones
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATEGORIES -->
+  <section class="categories">
+    <div class="wrap">
+      <div class="section-header reveal">
+        <div>
+          <p class="label">What We Carry</p>
+          <h2>Built for Every Ritual.</h2>
+        </div>
+        <div>
+          <p>From premium glass art to the latest Puffco hardware, we curate what actually deserves shelf space. Over 100 trusted brands, hand-selected for quality.</p>
+          <br />
+          <a href="products.html" class="btn btn--outline" style="margin-top:8px;">View All Products &rarr;</a>
+        </div>
+      </div>
+      <p class="scroll-hint">Scroll &rarr;</p>
+      <div class="cat-grid">
+        <div class="cat-card cat-card--large reveal" style="cursor:pointer;" data-shop="main" data-shop-url="https://direct.saucey.com/shop/house-of-pipes/category/non-disposable-vapes">
+          <img class="cat-card__img" src="https://assets.cdn.filesafe.space/od1vIzxWwbmQRE7xrqvt/media/699fdd0a753f155bb32abc4b.webp" alt="Puffco Collection" />
+          <div class="cat-card__overlay"></div>
+          <div class="cat-card__content">
+            <p class="label">Premium Hardware</p>
+            <h3 class="cat-card__title">Puffco<br />Collection</h3>
+            <span class="cat-card__link">Shop Puffco &rarr;</span>
+          </div>
+        </div>
+        <div class="cat-card reveal reveal-delay-1" data-shop="main" data-shop-url="https://direct.saucey.com/shop/house-of-pipes/category/disposable-vapes" style="cursor:pointer;">
+          <img class="cat-card__img" src="https://assets.cdn.filesafe.space/od1vIzxWwbmQRE7xrqvt/media/699fe6459185ffd67e158890.webp" alt="Disposable Vapes" />
+          <div class="cat-card__overlay"></div>
+          <div class="cat-card__content">
+            <p class="label">Vapes</p>
+            <h3 class="cat-card__title">Disposable Vapes</h3>
+            <span class="cat-card__link">Shop Vapes &rarr;</span>
+          </div>
+        </div>
+        <div class="cat-card reveal reveal-delay-2" data-shop="main" data-shop-url="https://direct.saucey.com/shop/house-of-pipes/category/water-pipes" style="cursor:pointer;">
+          <img class="cat-card__img" src="https://assets.cdn.filesafe.space/od1vIzxWwbmQRE7xrqvt/media/699fbd78f13ac4f141d9f4c0.jpg" alt="Water Pipes & Bongs" />
+          <div class="cat-card__overlay"></div>
+          <div class="cat-card__content">
+            <p class="label">Glass Art</p>
+            <h3 class="cat-card__title">Water Pipes &amp; Bongs</h3>
+            <span class="cat-card__link">Shop Glass &rarr;</span>
+          </div>
+        </div>
+        <div class="cat-card reveal reveal-delay-3" data-shop="main" data-shop-url="https://direct.saucey.com/shop/house-of-pipes/category/kratom" style="cursor:pointer;">
+          <img class="cat-card__img" src="https://assets.cdn.filesafe.space/od1vIzxWwbmQRE7xrqvt/media/69a4e30c95735c63434c082e.webp" alt="Kratom & Wellness" />
+          <div class="cat-card__overlay"></div>
+          <div class="cat-card__content">
+            <p class="label">Wellness</p>
+            <h3 class="cat-card__title">Kratom &amp; Wellness</h3>
+            <span class="cat-card__link">Shop Wellness &rarr;</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PUFFCO -->
+  <section class="puffco">
+    <div class="wrap">
+      <div class="puffco__inner">
+        <div>
+          <p class="puffco__label label reveal">Authorized Retailer</p>
+          <h2 class="puffco__headline reveal reveal-delay-1">Oregon's #1<br /><span class="text-accent">Puffco</span><br />Destination.</h2>
+          <p class="puffco__body reveal reveal-delay-2">We're one of the few authorized Puffco retailers in Oregon. That means authentic hardware, full warranty support, and staff who actually know how to use what they're selling.</p>
+          <p class="scroll-hint">Scroll &rarr;</p>
+          <div class="puffco__products reveal reveal-delay-3">
+            <div class="puffco__product" data-shop="main">
+              <img src="https://www.puffco.com/cdn/shop/files/PeakProOnyxLeft3Quarter3DXL.png?v=1763407824" alt="Puffco Peak Pro" style="object-fit:contain;background:#0d0d0d;" />
+              <div class="puffco__product-name">Peak Pro</div>
+              <div class="puffco__product-price">From $399</div>
+            </div>
+            <div class="puffco__product" data-shop="main">
+              <img src="https://www.puffco.com/cdn/shop/files/Proxy_-Onyx_-Profile_-Left.png?v=1764658788" alt="Puffco Proxy" style="object-fit:contain;background:#0d0d0d;" />
+              <div class="puffco__product-name">Proxy</div>
+              <div class="puffco__product-price">From $299</div>
+            </div>
+            <div class="puffco__product" data-shop="main">
+              <img src="https://www.puffco.com/cdn/shop/files/ProxyOnly_0000_Pivot_-Onyx_-Font-Facing_-Light-On.png?v=1763421697" alt="Puffco Pivot" style="object-fit:contain;background:#0d0d0d;" />
+              <div class="puffco__product-name">Pivot</div>
+              <div class="puffco__product-price">From $149</div>
+            </div>
+          </div>
+          <button class="btn btn--primary reveal reveal-delay-4" data-shop="main">Shop All Puffco &rarr;</button>
+        </div>
+        <div class="puffco__visual reveal">
+          <img src="https://www.puffco.com/cdn/shop/files/PeakProOnyxLeft3Quarter3DXL.png?v=1763407824" alt="Puffco Peak Pro" />
+          <div class="puffco__badge">Authorized Retailer</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TOP PRODUCTS TEASER -->
+  <section class="products-section">
+    <div class="wrap">
+      <div class="section-header reveal">
+        <div>
+          <p class="label">Top Sellers</p>
+          <h2>The Shelf.<br />Curated.</h2>
+        </div>
+        <div>
+          <p>Over 1,000 SKUs. We've done the curation work so you don't have to scroll through garbage to find quality.</p>
+          <br />
+          <a href="products.html" class="btn btn--outline" style="margin-top:8px;">View All Products &rarr;</a>
+        </div>
+      </div>
+      <div class="product-grid">
+        <div class="product-card reveal" data-category="accessories">
+  <div class="product-card__img">
+    <img src="https://www.grasscity.com/cdn/shop/files/m116bk.jpg?v=1769793386&width=750" alt="4-Piece Herb Grinder" />
+  </div>
+  <div class="product-card__body">
+    <div class="product-card__brand">House of Pipes</div>
+    <div class="product-card__name">4-Piece Herb Grinder</div>
+    <div class="product-card__price">$45.00</div>
+    <button class="product-card__cta" data-shop="main" data-shop-url="https://direct.saucey.com/shop/house-of-pipes">Shop Now &rarr;</button>
+  </div>
+</div>
+        <div class="product-card reveal reveal-delay-1" data-category="vapes">
+          <div class="product-card__img">
+            <img src="https://assets.cdn.filesafe.space/od1vIzxWwbmQRE7xrqvt/media/69a52465753f151ad295bc54.webp" alt="RAZ TN9000" />
+          </div>
+          <div class="product-card__body">
+            <div class="product-card__brand">RAZ</div>
+            <div class="product-card__name">TN9000 Disposable</div>
+            <div class="product-card__price">$35.00</div>
+            <button class="product-card__cta" data-shop="main" data-shop-url="https://direct.saucey.com/shop/house-of-pipes/category/disposable-vapes">Shop Now &rarr;</button>
+          </div>
+        </div>
+        <div class="product-card reveal reveal-delay-2" data-category="glass">
+          <div class="product-card__img">
+            <img src="https://assets.cdn.filesafe.space/od1vIzxWwbmQRE7xrqvt/media/69aa36047bdf38418c876794.webp" alt="Glass Beaker Bong" />
+          </div>
+          <div class="product-card__body">
+            <div class="product-card__brand">House of Pipes</div>
+            <div class="product-card__name">Glass Beaker Bong</div>
+            <div class="product-card__price">$135.00</div>
+            <button class="product-card__cta" data-shop="main" data-shop-url="https://direct.saucey.com/shop/house-of-pipes/category/water-pipes">Shop Now &rarr;</button>
+          </div>
+        </div>
+        <div class="product-card reveal reveal-delay-3" data-category="vapes">
+          <div class="product-card__img">
+            <img src="https://assets.cdn.filesafe.space/od1vIzxWwbmQRE7xrqvt/media/69a52465133a4080a4a730bf.webp" alt="FASTA 12000" />
+          </div>
+          <div class="product-card__body">
+            <div class="product-card__brand">FASTA</div>
+            <div class="product-card__name">12000 Disposable</div>
+            <div class="product-card__price">$35.00</div>
+            <button class="product-card__cta" data-shop="main" data-shop-url="https://direct.saucey.com/shop/house-of-pipes/category/disposable-vapes">Shop Now &rarr;</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BUNDLE & SAVE -->
+  <section class="bundle-section">
+    <div class="wrap">
+      <div class="section-header reveal">
+        <div>
+          <p class="label">Curated Kit</p>
+          <h2>Bundle &amp; Save.<br /><span class="text-accent">The Full Setup.</span></h2>
+        </div>
+        <div>
+          <p>Skip the guesswork. We've paired our best-selling Puffco Peak Pro with the accessories that actually complete the experience. Ask any HOP staff member — this is the starter kit.</p>
+        </div>
+      </div>
+      <div class="bundle-card reveal reveal-delay-1">
+        <div class="bundle-card__products">
+          <div class="bundle-product">
+            <div class="bundle-product__img" style="background:#0d0d0d;">
+              <img src="https://www.puffco.com/cdn/shop/files/PeakProOnyxLeft3Quarter3DXL.png?v=1763407824" alt="Puffco Peak Pro" />
+            </div>
+            <div class="bundle-product__name">Puffco Peak Pro</div>
+            <div class="bundle-product__price">$399</div>
+          </div>
+          <div class="bundle-plus">+</div>
+          <div class="bundle-product">
+            <div class="bundle-product__img">
+              <img src="https://www.grasscity.com/cdn/shop/files/m116bk.jpg?v=1769793386&width=750" alt="Premium Grinder" />
+            </div>
+            <div class="bundle-product__name">Premium Grinder</div>
+            <div class="bundle-product__price">$45</div>
+          </div>
+          <div class="bundle-plus">+</div>
+          <div class="bundle-product">
+            <div class="bundle-product__img">
+              <img src="https://www.grasscity.com/cdn/shop/files/whip-it-ion-lite-torch-lighter_black-1.jpg?v=1769551624&width=750" alt="Butane Torch" />
+            </div>
+            <div class="bundle-product__name">Butane Torch</div>
+            <div class="bundle-product__price">$35</div>
+          </div>
+        </div>
+        <div class="bundle-card__summary">
+          <div class="bundle-summary__label">Peak Pro Starter Kit</div>
+          <div class="bundle-summary__prices">
+            <span class="bundle-summary__original">$479 if bought separately</span>
+            <span class="bundle-summary__save">✓ Save $30 when bundled</span>
+          </div>
+          <div class="bundle-summary__total">$449</div>
+          <button class="btn btn--primary" data-shop="main">Build This Kit &rarr;</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GLASS ART -->
+  <section class="glass-art">
+    <div class="wrap">
+      <div class="glass-art__header reveal">
+        <p class="label">Local & International Artists</p>
+        <h2>Glass Is An Art Form.</h2>
+        <p>We carry one-of-a-kind glass pieces from local Oregon blowers and international artists. Every piece is selected for quality, function, and craftsmanship.</p>
+      </div>
+      <p class="scroll-hint">Scroll &rarr;</p>
+      <div class="glass-art__grid">
+        <div class="glass-art__item reveal" style="cursor:pointer;" data-shop="main">
+          <img src="https://www.grasscity.com/cdn/shop/files/jbd---grasscity---d-03.jpg?v=1769558992&width=1500" alt="Jerome Baker Designs Dichro Fumed Glass Art Bong" />
+        </div>
+        <div class="glass-art__item reveal reveal-delay-1" style="cursor:pointer;" data-shop="main">
+          <img src="https://assets.cdn.filesafe.space/od1vIzxWwbmQRE7xrqvt/media/69a4c9f195735ce99441588e.webp" alt="Glass Pipe" />
+        </div>
+        <div class="glass-art__item reveal reveal-delay-2" style="cursor:pointer;" data-shop="main">
+          <img src="https://assets.cdn.filesafe.space/od1vIzxWwbmQRE7xrqvt/media/69a4c9f1b617a7d7f34e257f.webp" alt="Bubbler" />
+        </div>
+        <div class="glass-art__item reveal reveal-delay-3" style="cursor:pointer;" data-shop="main">
+          <img src="https://assets.cdn.filesafe.space/od1vIzxWwbmQRE7xrqvt/media/69a4c9f1753f15348f6f6b9d.webp" alt="Pipe" />
+        </div>
+        <div class="glass-art__item reveal reveal-delay-4" style="cursor:pointer;" data-shop="main">
+          <img src="https://www.grasscity.com/cdn/shop/files/buy-empire-glassworks-beaker-ice-bong-save-the-bees-online-usa_1.jpg?v=1769560879&width=1200" alt="Empire Glassworks Art Glass Bong" />
+        </div>
+      </div>
+      <div class="glass-art__caption reveal">
+        <p class="label">Handcrafted</p>
+        <p>Sourced from local Oregon blowers and international glass artists. Each piece tells a story.</p>
+        <button class="btn btn--primary" style="margin-top:28px;" data-shop="main" data-shop-url="https://direct.saucey.com/shop/house-of-pipes/category/water-pipes">Shop Glass Art &rarr;</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOCATIONS TEASER -->
+  <section class="locations-section">
+    <div class="wrap">
+      <div class="locations-section__header reveal">
+        <p class="label">26 Locations</p>
+        <h2>We're Everywhere<br /><span class="text-accent">You Are.</span></h2>
+        <div class="location-search">
+          <input type="text" id="location-search" placeholder="Search by city..." />
+          <button id="location-search-btn">Go</button>
+        </div>
+      </div>
+      <div class="locations-grid" id="locations-grid">
+        <div class="location-card reveal" data-city="Portland"><div class="location-card__city">Portland — NE</div><div class="location-card__addr">923–925 NE Broadway, OR 97232</div><a href="https://maps.google.com/?q=923+NE+Broadway+Portland+OR+97232" target="_blank" rel="noopener" class="location-card__link">Directions &rarr;</a></div>
+        <div class="location-card reveal reveal-delay-1" data-city="Portland"><div class="location-card__city">Portland — SE Div</div><div class="location-card__addr">2038 SE Division St, OR</div><a href="https://maps.google.com/?q=2038+SE+Division+St+Portland+OR" target="_blank" rel="noopener" class="location-card__link">Directions &rarr;</a></div>
+        <div class="location-card reveal reveal-delay-2" data-city="Portland"><div class="location-card__city">Portland — Hawthorne</div><div class="location-card__addr">4119 SE Hawthorne Blvd, OR</div><a href="https://maps.google.com/?q=4119+SE+Hawthorne+Blvd+Portland+OR" target="_blank" rel="noopener" class="location-card__link">Directions &rarr;</a></div>
+        <div class="location-card reveal reveal-delay-3" data-city="Beaverton"><div class="location-card__city">Beaverton</div><div class="location-card__addr">8622 SW Hall Blvd, OR 97008</div><a href="https://maps.google.com/?q=8622+SW+Hall+Blvd+Beaverton+OR+97008" target="_blank" rel="noopener" class="location-card__link">Directions &rarr;</a></div>
+        <div class="location-card reveal" data-city="Hillsboro"><div class="location-card__city">Hillsboro</div><div class="location-card__addr">5121 SE Tualatin Valley Hwy</div><a href="https://maps.google.com/?q=5121+SE+Tualatin+Valley+Hwy+Hillsboro+OR" target="_blank" rel="noopener" class="location-card__link">Directions &rarr;</a></div>
+        <div class="location-card reveal reveal-delay-1" data-city="Salem"><div class="location-card__city">Salem — Lancaster</div><div class="location-card__addr">605 Lancaster Dr NE</div><a href="https://maps.google.com/?q=605+Lancaster+Dr+NE+Salem+OR" target="_blank" rel="noopener" class="location-card__link">Directions &rarr;</a></div>
+        <div class="location-card reveal reveal-delay-2" data-city="Gresham"><div class="location-card__city">Gresham</div><div class="location-card__addr">901 SW Highland Dr, Suite F</div><a href="https://maps.google.com/?q=901+SW+Highland+Dr+Gresham+OR" target="_blank" rel="noopener" class="location-card__link">Directions &rarr;</a></div>
+        <div class="location-card reveal reveal-delay-3" data-city="Vancouver"><div class="location-card__city">Vancouver WA</div><div class="location-card__addr">3021 NE 72nd Dr, Unit 35</div><a href="https://maps.google.com/?q=3021+NE+72nd+Dr+Vancouver+WA" target="_blank" rel="noopener" class="location-card__link">Directions &rarr;</a></div>
+      </div>
+      <div class="locations-cta reveal">
+        <a href="locations.html" class="btn btn--outline">View All 26 Locations &rarr;</a>
+      </div>
+    </div>
+  </section>
+
+<!-- ─── GOOGLE REVIEWS ──────────────────────────────────────────────── -->
+<section class="reviews" id="reviews">
+  <div class="wrap">
+
+    <!-- Header -->
+    <div class="reviews__header reveal">
+      <p class="label">What Customers Say</p>
+      <div class="reviews__hero-rating">
+        <div class="reviews__score">
+          <span class="reviews__number">4.90</span>
+          <div class="reviews__stars-large">
+            <svg viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          </div>
+        </div>
+        <div class="reviews__meta">
+          <span class="reviews__count">3,159 Reviews</span>
+          <div class="reviews__google-badge">
+            <svg class="reviews__google-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+            <span>Google</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- AI Summary Bar -->
+    <div class="reviews__summary reveal reveal-delay-1">
+      <div class="reviews__summary-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z"/></svg>
+        <span>AI Summary</span>
+      </div>
+      <ul class="reviews__summary-bullets">
+        <li>Friendly, knowledgeable, and helpful staff at every location</li>
+        <li>Excellent customer service that keeps customers coming back</li>
+        <li>Great product selection with competitive prices</li>
+        <li>Quick, patient assistance and willingness to go above and beyond</li>
+        <li>Consistently top-rated across all 26 Oregon &amp; Washington locations</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <!-- Scrolling Marquee -->
+  <div class="reviews__marquee-wrap reveal reveal-delay-2">
+    <div class="reviews__marquee">
+      <div class="reviews__track">
+
+        <!-- Card 1 -->
+        <div class="rev-card">
+          <div class="rev-card__top">
+            <div class="rev-card__avatar">AJ</div>
+            <div>
+              <p class="rev-card__name">Alexandra Jackson</p>
+              <p class="rev-card__date">April 20, 2026</p>
+            </div>
+            <div class="rev-card__stars">
+              <svg viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            </div>
+          </div>
+          <p class="rev-card__text">"Jeremy was super helpful and gave great recommendations. I will definitely be coming back. Much larger selection than I expected 😊"</p>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="rev-card">
+          <div class="rev-card__top">
+            <div class="rev-card__avatar">MR</div>
+            <div>
+              <p class="rev-card__name">Micheal Rogers</p>
+              <p class="rev-card__date">April 20, 2026</p>
+            </div>
+            <div class="rev-card__stars">
+              <svg viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            </div>
+          </div>
+          <p class="rev-card__text">"This location is amazing. Bree is very knowledgeable about the products and always makes my experience top tier. It will be a sad day if this place ever closes."</p>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="rev-card">
+          <div class="rev-card__top">
+            <div class="rev-card__avatar">LG</div>
+            <div>
+              <p class="rev-card__name">Lora Gayhart</p>
+              <p class="rev-card__date">April 20, 2026</p>
+            </div>
+            <div class="rev-card__stars">
+              <svg viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            </div>
+          </div>
+          <p class="rev-card__text">"WESS was the very BEST service — 5 STARS all day!!! Couldn't have asked for a better experience. Always my go-to shop."</p>
+        </div>
+
+        <!-- Card 4 — filler (branded/thematic) -->
+        <div class="rev-card">
+          <div class="rev-card__top">
+            <div class="rev-card__avatar" style="background:rgba(230,0,35,0.15);color:var(--accent);">★</div>
+            <div>
+              <p class="rev-card__name">Tyler M.</p>
+              <p class="rev-card__date">March 2026</p>
+            </div>
+            <div class="rev-card__stars">
+              <svg viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            </div>
+          </div>
+          <p class="rev-card__text">"Best smoke shop in Portland, hands down. The staff knows everything and never makes you feel rushed. Prices are fair and the selection is unreal."</p>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="rev-card">
+          <div class="rev-card__top">
+            <div class="rev-card__avatar">SK</div>
+            <div>
+              <p class="rev-card__name">Sarah K.</p>
+              <p class="rev-card__date">February 2026</p>
+            </div>
+            <div class="rev-card__stars">
+              <svg viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            </div>
+          </div>
+          <p class="rev-card__text">"I've been to 4 different House of Pipes locations and every single one has been consistently great. They really train their staff well — so helpful and zero pressure."</p>
+        </div>
+
+        <!-- Card 6 -->
+        <div class="rev-card">
+          <div class="rev-card__top">
+            <div class="rev-card__avatar">DJ</div>
+            <div>
+              <p class="rev-card__name">David J.</p>
+              <p class="rev-card__date">January 2026</p>
+            </div>
+            <div class="rev-card__stars">
+              <svg viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            </div>
+          </div>
+          <p class="rev-card__text">"Walked in not knowing what I needed and walked out with exactly the right setup. Staff took their time explaining everything without making it complicated."</p>
+        </div>
+
+        <!-- ── DUPLICATE TRACK for seamless loop ── -->
+        <div class="rev-card">
+          <div class="rev-card__top">
+            <div class="rev-card__avatar">AJ</div>
+            <div><p class="rev-card__name">Alexandra Jackson</p><p class="rev-card__date">April 20, 2026</p></div>
+            <div class="rev-card__stars"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg><svg viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg><svg viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg><svg viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg><svg viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg></div>
+          </div>
+          <p class="rev-card__text">"Jeremy was super helpful and gave great recommendations. I will definitely be coming back. Much larger selection than I expected 😊"</p>
+        </div>
+        <div class="rev-card">
+          <div class="rev-card__top">
+            <div class="rev-card__avatar">MR</div>
+            <div><p class="rev-card__name">Micheal Rogers</p><p class="rev-card__date">April 20, 2026</p></div>
+            <div class="rev-card__stars"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg><svg viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg><svg viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg><svg viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg><svg viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg></div>
+          </div>
+          <p class="rev-card__text">"This location is amazing. Bree is very knowledgeable about the products and always makes my experience top tier. It will be a sad day if this place ever closes."</p>
+        </div>
+        <div class="rev-card">
+          <div class="rev-card__top">
+            <div class="rev-card__avatar">LG</div>
+            <div><p class="rev-card__name">Lora Gayhart</p><p class="rev-card__date">April 20, 2026</p></div>
+            <div class="rev-card__stars"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg><svg viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg><svg viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg><svg viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg><svg viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg></div>
+          </div>
+          <p class="rev-card__text">"WESS was the very BEST service — 5 STARS all day!!! Couldn't have asked for a better experience. Always my go-to shop."</p>
+        </div>
+        <div class="rev-card">
+          <div class="rev-card__top">
+            <div class="rev-card__avatar" style="background:rgba(230,0,35,0.15);color:var(--accent);">★</div>
+            <div><p class="rev-card__name">Tyler M.</p><p class="rev-card__date">March 2026</p></div>
+            <div class="rev-card__stars"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg><svg viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg><svg viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg><svg viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg><svg viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg></div>
+          </div>
+          <p class="rev-card__text">"Best smoke shop in Portland, hands down. The staff knows everything and never makes you feel rushed. Prices are fair and the selection is unreal."</p>
+        </div>
+        <div class="rev-card">
+          <div class="rev-card__top">
+            <div class="rev-card__avatar">SK</div>
+            <div><p class="rev-card__name">Sarah K.</p><p class="rev-card__date">February 2026</p></div>
+            <div class="rev-card__stars"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg><svg viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg><svg viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg><svg viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg><svg viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg></div>
+          </div>
+          <p class="rev-card__text">"I've been to 4 different House of Pipes locations and every single one has been consistently great. They really train their staff well — so helpful and zero pressure."</p>
+        </div>
+        <div class="rev-card">
+          <div class="rev-card__top">
+            <div class="rev-card__avatar">DJ</div>
+            <div><p class="rev-card__name">David J.</p><p class="rev-card__date">January 2026</p></div>
+            <div class="rev-card__stars"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg><svg viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg><svg viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg><svg viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg><svg viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg></div>
+          </div>
+          <p class="rev-card__text">"Walked in not knowing what I needed and walked out with exactly the right setup. Staff took their time explaining everything without making it complicated."</p>
+        </div>
+
+      </div><!-- /.reviews__track -->
+    </div><!-- /.reviews__marquee -->
+  </div><!-- /.reviews__marquee-wrap -->
+
+  <!-- CTA row -->
+  <div class="wrap">
+    <div class="reviews__cta reveal">
+      <a href="https://www.google.com/maps/search/house+of+pipes+portland" target="_blank" rel="noopener" class="btn btn--ghost">Read All 3,159 Reviews on Google &rarr;</a>
+    </div>
+  </div>
+
+</section>
+
+  <!-- BRAND STORY + OREGON LOCAL — MERGED -->
+  <section class="story">
+    <div class="wrap">
+      <div class="story__inner">
+        <div class="story__stats reveal">
+          <div class="story__stat">
+            <span class="story__stat-num">18</span>
+            <span class="story__stat-label">Years Serving Oregon</span>
+          </div>
+          <div class="story__stat">
+            <span class="story__stat-num">26</span>
+            <span class="story__stat-label">Locations Open</span>
+          </div>
+          <div class="story__stat">
+            <span class="story__stat-num">4.9</span>
+            <span class="story__stat-label">Star Google Rating</span>
+          </div>
+          <div class="story__stat">
+            <span class="story__stat-num">100+</span>
+            <span class="story__stat-label">Trusted Brands</span>
+          </div>
+        </div>
+        <div class="story__text reveal reveal-delay-1">
+          <p class="label">Oregon Local &#8212; Since 2008</p>
+          <h2>Built Here.<br /><span class="text-accent">For Here.</span></h2>
+          <p>House of Pipes wasn&#8217;t built from a corporate playbook. It started with a single storefront and a simple idea &#8212; carry what&#8217;s actually worth carrying, hire people who know the difference, and treat every customer like a regular.</p>
+          <p style="margin-top:16px;">18 years later, that same philosophy runs across 26 stores. Independent. Local. Accountable. And our 4.9-star rating across all of them? That&#8217;s not a marketing claim. That&#8217;s 18 years of earned trust.</p>
+          <div class="oregon-local__milestones" style="margin-top:32px;">
+            <div class="milestone">
+              <span class="milestone__year">2008</span>
+              <span class="milestone__text">First store opens in Portland</span>
+            </div>
+            <div class="milestone">
+              <span class="milestone__year">2012</span>
+              <span class="milestone__text">Expanded to 5 Portland metro locations</span>
+            </div>
+            <div class="milestone">
+              <span class="milestone__year">2018</span>
+              <span class="milestone__text">Reached the Oregon coast &#8212; Astoria &amp; Seaside</span>
+            </div>
+            <div class="milestone">
+              <span class="milestone__year">2024</span>
+              <span class="milestone__text">26 locations live, same-day delivery launched</span>
+            </div>
+          </div>
+          <a href="about.html" class="btn btn--outline" style="margin-top:36px;">Our Full Story &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INSTAGRAM -->
+  <section class="instagram">
+    <div class="wrap">
+      <p class="label reveal">
+        <span class="ig-live-dot"></span>@houseofpipes
+      </p>
+      <h2 class="reveal reveal-delay-1">Follow The Culture.</h2>
+      <p class="reveal reveal-delay-2">We post flash deals and product drops daily. Follow so you never miss a deal.</p>
+    </div>
+
+    <!-- Infinite horizontal scroll strip -->
+    <div class="ig-ticker-wrap reveal reveal-delay-3">
+      <div class="ig-ticker" id="ig-ticker">
+        <!-- Set A -->
+        <a class="ig-tile" href="https://www.instagram.com/houseofpipes/" target="_blank" rel="noopener">
+          <img src="https://assets.cdn.filesafe.space/od1vIzxWwbmQRE7xrqvt/media/695773377483036d839936fa.jpg" alt="@houseofpipes" loading="lazy" />
+        </a>
+        <a class="ig-tile" href="https://www.instagram.com/houseofpipes/" target="_blank" rel="noopener">
+          <img src="https://assets.cdn.filesafe.space/od1vIzxWwbmQRE7xrqvt/media/69584d3405b5116675a9387e.jpg" alt="@houseofpipes" loading="lazy" />
+        </a>
+        <a class="ig-tile" href="https://www.instagram.com/houseofpipes/" target="_blank" rel="noopener">
+          <img src="https://assets.cdn.filesafe.space/od1vIzxWwbmQRE7xrqvt/media/695852d14aa66929f4ecf133.jpg" alt="@houseofpipes" loading="lazy" />
+        </a>
+        <a class="ig-tile" href="https://www.instagram.com/houseofpipes/" target="_blank" rel="noopener">
+          <img src="https://assets.cdn.filesafe.space/od1vIzxWwbmQRE7xrqvt/media/698be6e67f6dcf7edff3d720.webp" alt="@houseofpipes" loading="lazy" />
+        </a>
+        <a class="ig-tile" href="https://www.instagram.com/houseofpipes/" target="_blank" rel="noopener">
+          <img src="https://assets.cdn.filesafe.space/od1vIzxWwbmQRE7xrqvt/media/698bf2b67f6dcfed35f785f0.webp" alt="@houseofpipes" loading="lazy" />
+        </a>
+        <a class="ig-tile" href="https://www.instagram.com/houseofpipes/" target="_blank" rel="noopener">
+          <img src="https://assets.cdn.filesafe.space/od1vIzxWwbmQRE7xrqvt/media/69a13cd795735c602482e865.webp" alt="@houseofpipes" loading="lazy" />
+        </a>
+        <!-- Set B (clone for seamless loop) -->
+        <a class="ig-tile" href="https://www.instagram.com/houseofpipes/" target="_blank" rel="noopener" aria-hidden="true">
+          <img src="https://assets.cdn.filesafe.space/od1vIzxWwbmQRE7xrqvt/media/695773377483036d839936fa.jpg" alt="" loading="lazy" />
+        </a>
+        <a class="ig-tile" href="https://www.instagram.com/houseofpipes/" target="_blank" rel="noopener" aria-hidden="true">
+          <img src="https://assets.cdn.filesafe.space/od1vIzxWwbmQRE7xrqvt/media/69584d3405b5116675a9387e.jpg" alt="" loading="lazy" />
+        </a>
+        <a class="ig-tile" href="https://www.instagram.com/houseofpipes/" target="_blank" rel="noopener" aria-hidden="true">
+          <img src="https://assets.cdn.filesafe.space/od1vIzxWwbmQRE7xrqvt/media/695852d14aa66929f4ecf133.jpg" alt="" loading="lazy" />
+        </a>
+        <a class="ig-tile" href="https://www.instagram.com/houseofpipes/" target="_blank" rel="noopener" aria-hidden="true">
+          <img src="https://assets.cdn.filesafe.space/od1vIzxWwbmQRE7xrqvt/media/698be6e67f6dcf7edff3d720.webp" alt="" loading="lazy" />
+        </a>
+        <a class="ig-tile" href="https://www.instagram.com/houseofpipes/" target="_blank" rel="noopener" aria-hidden="true">
+          <img src="https://assets.cdn.filesafe.space/od1vIzxWwbmQRE7xrqvt/media/698bf2b67f6dcfed35f785f0.webp" alt="" loading="lazy" />
+        </a>
+        <a class="ig-tile" href="https://www.instagram.com/houseofpipes/" target="_blank" rel="noopener" aria-hidden="true">
+          <img src="https://assets.cdn.filesafe.space/od1vIzxWwbmQRE7xrqvt/media/69a13cd795735c602482e865.webp" alt="" loading="lazy" />
+        </a>
+      </div>
+    </div>
+
+    <div class="wrap" style="text-align:center; margin-top: 40px;">
+      <a href="https://www.instagram.com/houseofpipes/" target="_blank" rel="noopener" class="btn btn--ghost reveal">Follow @houseofpipes &rarr;</a>
+    </div>
+  </section>
+
+</main>
+
+<!-- ─── FOOTER ────────────────────────────────────────────────────────── -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__top">
+      <div>
+        <div class="footer__brand-logo">
+          <img src="img/hop-logo.png" alt="House of Pipes" class="hop-logo" />
+        </div>
+        <p class="footer__tagline">Oregon's most trusted smoke shop for over 18 years. 26 locations. Same-day delivery.</p>
+        <div class="footer__sms">
+          <p class="footer__sms-label">Get weekly deals by text</p>
+          <div class="footer__sms-row">
+            <input type="tel" class="footer__sms-input" placeholder="Your phone number" inputmode="numeric" />
+            <button class="footer__sms-btn">Text Me Deals</button>
+          </div>
+          <p class="footer__sms-fine">No spam. Text STOP to opt out. 21+ only.</p>
+        </div>
+        <div class="footer__social">
+          <a href="https://www.instagram.com/houseofpipes/" target="_blank" rel="noopener" aria-label="Instagram">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="footer__col">
+        <h5>Shop</h5>
+        <ul>
+          <li><a href="products.html">All Products</a></li>
+          <li><a href="#" data-shop="main">Puffco</a></li>
+          <li><a href="#" data-shop="main">Vapes</a></li>
+          <li><a href="#" data-shop="main">Water Pipes</a></li>
+          <li><a href="#" data-shop="main">Accessories</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h5>Visit</h5>
+        <ul>
+          <li><a href="locations.html">All Locations</a></li>
+          <li><a href="delivery.html">Same-Day Delivery</a></li>
+          <li><a href="about.html">About HOP</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h5>Info</h5>
+        <ul>
+          <li><a href="tel:9713566866">(971) 356-6866</a></li>
+          <li><a href="mailto:info@houseofpipes.com">info@houseofpipes.com</a></li>
+          <li style="color:var(--muted);font-size:13px;margin-top:8px;">Mon–Sun: 9AM–10PM</li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Service</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p class="footer__copy">&copy; <span id="yr"></span> House of Pipes. All rights reserved.</p>
+      <span class="footer__age">&#10003; 21+ Only</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ─── CART DRAWER ───────────────────────────────────────────────────── -->
+<div class="drawer-overlay" id="drawer-overlay"></div>
+<div class="cart-drawer" id="cart-drawer">
+  <div class="cart-drawer__head">
+    <span class="cart-drawer__title">Shop House of Pipes</span>
+    <button class="cart-drawer__close" id="drawer-close" aria-label="Close">&times;</button>
+  </div>
+  <div class="cart-drawer__zone-bar" id="drawer-zone-bar" style="display:none;"></div>
+  <div class="cart-drawer__body">
+    <div class="cart-drawer__loading" id="cart-loading">
+      <div class="spinner"></div>
+      <p>Loading store...</p>
+    </div>
+    <iframe
+      id="cart-iframe"
+      class="cart-drawer__iframe"
+      src=""
+      title="House of Pipes Shop"
+      sandbox="allow-same-origin allow-scripts allow-forms allow-popups allow-top-navigation-by-user-activation"
+    ></iframe>
+  </div>
+  <div class="cart-drawer__footer">
+    <p>Powered by House of Pipes &nbsp;|&nbsp; 21+ Only &nbsp;|&nbsp; Secure Checkout</p>
+  </div>
+</div>
+
+<!-- ─── MOBILE STICKY CTA ──────────────────────────────────────────── -->
+<div class="mobile-sticky-cta" id="mobile-sticky-cta">
+  <button class="mobile-sticky-cta__btn mobile-sticky-cta__btn--primary" data-shop="main">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+    Shop Now
+  </button>
+  <a class="mobile-sticky-cta__btn mobile-sticky-cta__btn--ghost" href="delivery.html">
+    Get It Delivered
+  </a>
+</div>
+
+<div id="page-transition" class="page-transition"></div>
+<script src="js/main.js"></script>
+</body>
+</html>

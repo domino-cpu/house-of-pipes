@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>House of Pipes — New Site Proposal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black:   #090909;
+      --surface: #111111;
+      --surface-2: #161616;
+      --border:  #1e1e1e;
+      --border-2: #2a2a2a;
+      --text:    #ede9e3;
+      --muted:   #888;
+      --muted-2: #555;
+      --accent:  #e60023;
+      --accent-h:#cc001f;
+      --display: 'Plus Jakarta Sans', sans-serif;
+      --body:    'Inter', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--black);
+      color: var(--text);
+      font-family: var(--body);
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 0 32px 120px;
+    }
+
+    /* ── COVER ── */
+    .cover {
+      padding: 80px 0 72px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 72px;
+    }
+    .cover__label {
+      font-family: var(--display);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 3.5px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 28px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .cover__label::before {
+      content: '';
+      display: inline-block;
+      width: 28px;
+      height: 2px;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+    .cover__title {
+      font-family: var(--display);
+      font-size: clamp(44px, 7vw, 72px);
+      font-weight: 800;
+      line-height: 1.0;
+      letter-spacing: -0.03em;
+      color: var(--text);
+      margin-bottom: 20px;
+    }
+    .cover__title span { color: var(--accent); }
+    .cover__sub {
+      font-size: 18px;
+      color: var(--muted);
+      max-width: 540px;
+      line-height: 1.75;
+      margin-bottom: 48px;
+    }
+    .cover__meta {
+      display: flex;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+    .cover__meta-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .cover__meta-label {
+      font-family: var(--display);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--muted-2);
+    }
+    .cover__meta-value {
+      font-family: var(--display);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    /* ── SECTION ── */
+    .section {
+      margin-bottom: 72px;
+    }
+    .section__label {
+      font-family: var(--display);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+    .section__title {
+      font-family: var(--display);
+      font-size: clamp(26px, 4vw, 38px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      color: var(--text);
+      margin-bottom: 20px;
+    }
+    .section__body {
+      font-size: 16px;
+      color: var(--muted);
+      line-height: 1.8;
+      max-width: 680px;
+    }
+    .section__body + .section__body {
+      margin-top: 14px;
+    }
+
+    /* ── HERO CALLOUT (biggest win) ── */
+    .callout {
+      background: var(--surface);
+      border: 1px solid var(--border-2);
+      border-left: 3px solid var(--accent);
+      padding: 36px 40px;
+      margin: 40px 0 56px;
+    }
+    .callout__label {
+      font-family: var(--display);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+    .callout__title {
+      font-family: var(--display);
+      font-size: clamp(20px, 3vw, 26px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      color: var(--text);
+      margin-bottom: 16px;
+    }
+    .callout__body {
+      font-size: 15px;
+      color: var(--muted);
+      line-height: 1.8;
+      max-width: 640px;
+    }
+
+    /* ── PAGE BREAKDOWN ── */
+    .pages {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      margin-top: 40px;
+    }
+    .page-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 32px 36px;
+      transition: border-color 0.2s;
+    }
+    .page-item:hover { border-color: var(--border-2); }
+    .page-item__header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    .page-item__tag {
+      font-family: var(--display);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--black);
+      background: var(--accent);
+      padding: 4px 10px;
+      white-space: nowrap;
+    }
+    .page-item__name {
+      font-family: var(--display);
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: var(--text);
+    }
+    .page-item__old {
+      font-size: 13px;
+      color: var(--muted-2);
+      margin-bottom: 14px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      font-style: italic;
+    }
+    .page-item__old span {
+      font-family: var(--display);
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--muted-2);
+      margin-right: 8px;
+    }
+    .page-item__features {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .page-item__features li {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.6;
+      padding-left: 20px;
+      position: relative;
+    }
+    .page-item__features li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 9px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+    .page-item__features li strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    /* ── COMPARISON TABLE ── */
+    .table-wrap {
+      margin-top: 40px;
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    thead tr {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border-2);
+    }
+    thead th {
+      font-family: var(--display);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding: 16px 24px;
+      text-align: left;
+    }
+    thead th:first-child { width: 55%; }
+    thead th:nth-child(2),
+    thead th:nth-child(3) { width: 22.5%; text-align: center; }
+    tbody tr {
+      border-bottom: 1px solid var(--border);
+    }
+    tbody tr:last-child { border-bottom: none; }
+    tbody tr:nth-child(odd) { background: rgba(255,255,255,0.015); }
+    tbody td {
+      font-size: 14px;
+      color: var(--muted);
+      padding: 15px 24px;
+      vertical-align: middle;
+    }
+    tbody td:nth-child(2),
+    tbody td:nth-child(3) { text-align: center; font-size: 16px; }
+    .check { color: #22c55e; font-size: 15px; }
+    .cross { color: var(--muted-2); font-size: 18px; }
+    .partial { color: #f59e0b; font-size: 13px; font-family: var(--display); font-weight: 700; }
+
+    /* ── IMPACT GRID ── */
+    .impact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2px;
+      margin-top: 40px;
+    }
+    .impact-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 32px;
+    }
+    .impact-card__num {
+      font-family: var(--display);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+    .impact-card__title {
+      font-family: var(--display);
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: var(--text);
+      margin-bottom: 10px;
+      line-height: 1.25;
+    }
+    .impact-card__body {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.75;
+    }
+
+    /* ── BOTTOM LINE ── */
+    .bottom-line {
+      background: var(--surface);
+      border: 1px solid var(--border-2);
+      padding: 56px 48px;
+      margin-top: 72px;
+      text-align: center;
+    }
+    .bottom-line__label {
+      font-family: var(--display);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 20px;
+    }
+    .bottom-line__title {
+      font-family: var(--display);
+      font-size: clamp(24px, 4vw, 36px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--text);
+      margin-bottom: 20px;
+    }
+    .bottom-line__body {
+      font-size: 16px;
+      color: var(--muted);
+      line-height: 1.8;
+      max-width: 580px;
+      margin: 0 auto 36px;
+    }
+    .bottom-line__note {
+      font-size: 13px;
+      color: var(--muted-2);
+      font-style: italic;
+    }
+
+    /* ── DIVIDER ── */
+    .divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 64px 0;
+    }
+
+    /* ── FOOTER ── */
+    .doc-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 40px;
+      border-top: 1px solid var(--border);
+      margin-top: 72px;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .doc-footer__brand {
+      font-family: var(--display);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--text);
+    }
+    .doc-footer__brand span { color: var(--accent); }
+    .doc-footer__note {
+      font-size: 12px;
+      color: var(--muted-2);
+    }
+
+    @media (max-width: 600px) {
+      body { padding: 0 20px 80px; }
+      .cover { padding: 56px 0 52px; }
+      .cover__meta { gap: 24px; }
+      .callout { padding: 28px 24px; }
+      .page-item { padding: 24px 24px; }
+      .impact-grid { grid-template-columns: 1fr; }
+      .bottom-line { padding: 40px 28px; }
+      thead th:first-child { width: 50%; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- COVER -->
+  <header class="cover">
+    <p class="cover__label">Prepared for House of Pipes</p>
+    <h1 class="cover__title">A Site Built to<br /><span>Sell.</span></h1>
+    <p class="cover__sub">A full breakdown of what's new, what's improved, and why the new houseofpipes.com will directly drive more revenue than the current one.</p>
+    <div class="cover__meta">
+      <div class="cover__meta-item">
+        <span class="cover__meta-label">Pages</span>
+        <span class="cover__meta-value">5 (Home, Products, Locations, Delivery, About)</span>
+      </div>
+      <div class="cover__meta-item">
+        <span class="cover__meta-label">Stack</span>
+        <span class="cover__meta-value">HTML / CSS / JS — No subscriptions. No lock-in.</span>
+      </div>
+      <div class="cover__meta-item">
+        <span class="cover__meta-label">Hosting</span>
+        <span class="cover__meta-value">Vercel — Fast. Secure. Yours.</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- BIGGEST WIN -->
+  <section class="section">
+    <p class="section__label">The #1 Change</p>
+    <h2 class="section__title">Customers Never Leave<br />the Site to Buy.</h2>
+    <p class="section__body">On the current site, clicking "Shop" or "Order" opens a new tab and drops the customer onto a third-party platform. The House of Pipes brand vanishes. The customer is suddenly somewhere unfamiliar. That moment — that handoff — is where sales die.</p>
+    <p class="section__body">Every friction point between a customer and a completed purchase costs money. Redirecting them off the site entirely is the highest-friction thing a site can do.</p>
+
+    <div class="callout">
+      <p class="callout__label">What We Built Instead</p>
+      <h3 class="callout__title">The entire purchase journey — browse, select, order — lives inside the House of Pipes experience.</h3>
+      <p class="callout__body">The branding never breaks. The trust never breaks. The customer never questions where they are or who they're buying from. This wasn't a simple fix — it required architecting the product and delivery flows to integrate seamlessly within the site itself rather than handing off to a third party. The result is a buying experience that feels native, professional, and trustworthy from the first click to the last.</p>
+    </div>
+  </section>
+
+  <!-- PAGE BREAKDOWN -->
+  <section class="section">
+    <p class="section__label">Page by Page</p>
+    <h2 class="section__title">What Changed<br />and Why It Matters.</h2>
+
+    <div class="pages">
+
+      <div class="page-item">
+        <div class="page-item__header">
+          <span class="page-item__tag">Home</span>
+          <span class="page-item__name">Homepage</span>
+        </div>
+        <p class="page-item__old"><span>Before —</span> Basic landing page. Minimal identity. No brand story. No clear direction for the visitor.</p>
+        <ul class="page-item__features">
+          <li><strong>Branded hero section</strong> with a clear headline and two conversion CTAs — Shop and Find a Location — immediately visible on load</li>
+          <li><strong>Trust bar</strong> directly below the fold: 26 Locations, 18+ Years, 4.9 Stars, 100+ Brands — credibility established before the first scroll</li>
+          <li><strong>Product category grid</strong> with four featured categories linking directly to in-site product pages — no external redirects</li>
+          <li><strong>Puffco authorized retailer section</strong> — the most recognized premium glass brand in the industry, featured as a direct sales driver</li>
+          <li>Full editorial design language — dark, premium, consistent — that looks like a brand, not a business card</li>
+        </ul>
+      </div>
+
+      <div class="page-item">
+        <div class="page-item__header">
+          <span class="page-item__tag">Products</span>
+          <span class="page-item__name">Products Page</span>
+        </div>
+        <p class="page-item__old"><span>Before —</span> Basic product listing that pushed customers off-site to buy. No categories. No visual hierarchy. Brand experience ended the moment someone clicked Shop.</p>
+        <ul class="page-item__features">
+          <li><strong>Tabbed category navigation</strong> — Pipes &amp; Glass, Vaporizers, Rolling Supplies, Accessories, Functional Wellness — customers find what they want fast</li>
+          <li><strong>Product cards</strong> with image, name, price, and Shop Now CTA — clean, scannable, purchasable</li>
+          <li><strong>Entire purchase flow stays on-site</strong> — no new tab, no third-party branding, no broken experience at the moment a sale is about to happen</li>
+          <li>More products viewed per visit because browsing is intuitive — more views means more add-to-carts, means more sales</li>
+        </ul>
+      </div>
+
+      <div class="page-item">
+        <div class="page-item__header">
+          <span class="page-item__tag">Locations</span>
+          <span class="page-item__name">Locations Page</span>
+        </div>
+        <p class="page-item__old"><span>Before —</span> A text list of addresses. No hours. No quick actions. Customers had to work to find basic information.</p>
+        <ul class="page-item__features">
+          <li><strong>Individual cards for all 26 locations</strong> — address, hours, and a direct Google Maps link on each</li>
+          <li><strong>Hours callout at the top of the page</strong> — "All locations open Mon–Sun: 9AM–10PM" — the single most searched question answered immediately</li>
+          <li><strong>Click-to-call phone number</strong> prominent on the page — one tap from a phone to reach any location</li>
+          <li>Properly labeled Oregon City locations to eliminate customer confusion and wrong-store visits</li>
+          <li>Structured for local SEO — built to be found across all 26 locations on Google</li>
+        </ul>
+      </div>
+
+      <div class="page-item">
+        <div class="page-item__header">
+          <span class="page-item__tag">Delivery</span>
+          <span class="page-item__name">Delivery Page</span>
+        </div>
+        <p class="page-item__old"><span>Before —</span> Redirected customers to a third-party delivery platform. House of Pipes branding disappeared. Customers had no idea if they were even in the delivery zone until they were already off the site.</p>
+        <ul class="page-item__features">
+          <li><strong>Live zip code ETA calculator</strong> — customers know immediately if they're covered and when to expect delivery, before they even start an order</li>
+          <li><strong>Delivery zone map</strong> showing all 10 covered areas — no guessing, no calls to the store</li>
+          <li><strong>Fully branded end to end</strong> — no third-party name, no third-party logo, House of Pipes throughout</li>
+          <li>Order cutoff note displayed inline — reduces "where's my order" support inquiries before they happen</li>
+          <li>Order flow initiates and lives within the site — delivery revenue stays inside the brand ecosystem</li>
+        </ul>
+      </div>
+
+      <div class="page-item">
+        <div class="page-item__header">
+          <span class="page-item__tag">About</span>
+          <span class="page-item__name">About Page</span>
+        </div>
+        <p class="page-item__old"><span>Before —</span> No about page, or a single paragraph. 18 years and 26 locations of brand story left untold.</p>
+        <ul class="page-item__features">
+          <li><strong>Split hero</strong> with headline and full-bleed store photography — immediately communicates scale and legitimacy</li>
+          <li><strong>Mission section with four stat tiles</strong> — 18+ Years, 26 Stores, 4.9 Stars, 100+ Brands — the numbers that close the deal with any new customer</li>
+          <li><strong>"The Road Here" timeline</strong> — brand journey from 2008 to today, building trust through history</li>
+          <li>Three core brand values — the principles House of Pipes has operated on for 18 years, now visible to every customer</li>
+          <li><strong>Puffco authorized retailer callout</strong> — a trust signal that high-spend customers specifically look for</li>
+          <li>Instagram CTA driving community growth to @houseofpipes</li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- COMPARISON TABLE -->
+  <section class="section">
+    <p class="section__label">At a Glance</p>
+    <h2 class="section__title">Old Site vs. New Site.</h2>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Feature</th>
+            <th>Old Site</th>
+            <th>New Site</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Purchase flow stays on-site</td>
+            <td><span class="cross">✕</span></td>
+            <td><span class="check">✓</span></td>
+          </tr>
+          <tr>
+            <td>Delivery flow stays on-site</td>
+            <td><span class="cross">✕</span></td>
+            <td><span class="check">✓</span></td>
+          </tr>
+          <tr>
+            <td>Mobile-optimized layout</td>
+            <td><span class="partial">Partial</span></td>
+            <td><span class="check">✓</span></td>
+          </tr>
+          <tr>
+            <td>Mobile sticky "Order Now" bar</td>
+            <td><span class="cross">✕</span></td>
+            <td><span class="check">✓</span></td>
+          </tr>
+          <tr>
+            <td>Age verification gate</td>
+            <td><span class="cross">✕</span></td>
+            <td><span class="check">✓</span></td>
+          </tr>
+          <tr>
+            <td>Trust bar with brand stats</td>
+            <td><span class="cross">✕</span></td>
+            <td><span class="check">✓</span></td>
+          </tr>
+          <tr>
+            <td>Zip code ETA calculator</td>
+            <td><span class="cross">✕</span></td>
+            <td><span class="check">✓</span></td>
+          </tr>
+          <tr>
+            <td>All 26 location cards with hours</td>
+            <td><span class="cross">✕</span></td>
+            <td><span class="check">✓</span></td>
+          </tr>
+          <tr>
+            <td>SMS / email capture (every page)</td>
+            <td><span class="cross">✕</span></td>
+            <td><span class="check">✓</span></td>
+          </tr>
+          <tr>
+            <td>Social link previews (Open Graph)</td>
+            <td><span class="cross">✕</span></td>
+            <td><span class="check">✓</span></td>
+          </tr>
+          <tr>
+            <td>Smooth mobile navigation</td>
+            <td><span class="partial">Basic</span></td>
+            <td><span class="check">✓</span></td>
+          </tr>
+          <tr>
+            <td>Brand about page with timeline</td>
+            <td><span class="cross">✕</span></td>
+            <td><span class="check">✓</span></td>
+          </tr>
+          <tr>
+            <td>Consistent design system</td>
+            <td><span class="cross">✕</span></td>
+            <td><span class="check">✓</span></td>
+          </tr>
+          <tr>
+            <td>Store hours on every page</td>
+            <td><span class="cross">✕</span></td>
+            <td><span class="check">✓</span></td>
+          </tr>
+          <tr>
+            <td>Page transition animations</td>
+            <td><span class="cross">✕</span></td>
+            <td><span class="check">✓</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- IMPACT -->
+  <section class="section">
+    <p class="section__label">What This Means</p>
+    <h2 class="section__title">Six Ways This Site<br />Makes Money.</h2>
+
+    <div class="impact-grid">
+
+      <div class="impact-card">
+        <p class="impact-card__num">01</p>
+        <h3 class="impact-card__title">More Completed Purchases</h3>
+        <p class="impact-card__body">Eliminating the off-site redirect removes the single highest-friction moment in the purchase flow. Fewer drop-offs. More orders closed. This is the most direct revenue impact of the entire rebuild.</p>
+      </div>
+
+      <div class="impact-card">
+        <p class="impact-card__num">02</p>
+        <h3 class="impact-card__title">More Walk-In Customers</h3>
+        <p class="impact-card__body">Someone searches "smoke shop near me," lands on the site, and sees 26 locations, 4.9 stars, and a Find a Store button in under five seconds. The new site answers that question instantly. The old site made them dig.</p>
+      </div>
+
+      <div class="impact-card">
+        <p class="impact-card__num">03</p>
+        <h3 class="impact-card__title">Delivery Orders Go Up</h3>
+        <p class="impact-card__body">The zip code ETA tool removes all friction from the delivery decision. Customers know in seconds if they're covered and when to expect it — no calls to the store, no guessing, no abandoning the order mid-process.</p>
+      </div>
+
+      <div class="impact-card">
+        <p class="impact-card__num">04</p>
+        <h3 class="impact-card__title">Trust Converts First-Time Buyers</h3>
+        <p class="impact-card__body">18 years in business and 26 stores is a powerful story. The new site tells it — in the hero, the trust bar, the timeline, the about page. A first-time visitor who sees that history becomes a customer faster.</p>
+      </div>
+
+      <div class="impact-card">
+        <p class="impact-card__num">05</p>
+        <h3 class="impact-card__title">Every Visit Builds the List</h3>
+        <p class="impact-card__body">SMS and email capture lives in the footer across all five pages. Every visit is an opportunity to build the customer list — for promotions, new arrivals, and re-engagement. The old site captured none of this.</p>
+      </div>
+
+      <div class="impact-card">
+        <p class="impact-card__num">06</p>
+        <h3 class="impact-card__title">Looks Like the Category Leader</h3>
+        <p class="impact-card__body">House of Pipes is the largest smoke shop group in Oregon. The site now reflects that. Competitors with two locations don't look like this. The design alone signals authority and earns trust before a customer ever walks through the door.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- BOTTOM LINE -->
+  <div class="bottom-line">
+    <p class="bottom-line__label">Bottom Line</p>
+    <h2 class="bottom-line__title">The old site was built to exist.<br />The new site is built to perform.</h2>
+    <p class="bottom-line__body">Drive purchases without losing the customer. Get people through the door. Grow the delivery business. Build the list. Tell the story of a brand that's been doing this longer and better than anyone else in Oregon. The new houseofpipes.com does all of it — and it does it without ever sending your customer somewhere else.</p>
+    <p class="bottom-line__note">Pure HTML / CSS / JS &nbsp;·&nbsp; No subscriptions &nbsp;·&nbsp; No platform lock-in &nbsp;·&nbsp; No monthly fees &nbsp;·&nbsp; Hosted on Vercel</p>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="doc-footer">
+    <span class="doc-footer__brand">House of <span>Pipes</span></span>
+    <span class="doc-footer__note">New Site Proposal &nbsp;·&nbsp; Confidential</span>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Products — House of Pipes</title>
+  <meta name="description" content="Shop premium vapes, glass, Puffco, tobacco, functional wellness supplements, kratom, and accessories at House of Pipes Oregon." />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="img/hop-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/main.css" />
+  <meta property="og:title" content="Products — House of Pipes" />
+  <meta property="og:description" content="Over 1,000 SKUs. Premium glass, Puffco, vapes, kratom, accessories & more. Hand-selected for quality." />
+  <meta property="og:image" content="https://house-of-pipes.vercel.app/img/og-image.png" />
+  <meta property="og:image:width" content="1536" />
+  <meta property="og:image:height" content="1024" />
+  <meta name="twitter:image" content="https://house-of-pipes.vercel.app/img/og-image.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://house-of-pipes.vercel.app/products.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <style>
+    /* ── Category section headers ── */
+    .cat-section-header {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 40px;
+      padding: 56px 0 36px;
+      border-top: 1px solid var(--border);
+      margin-top: 8px;
+    }
+    .cat-section-header:first-child { border-top: none; padding-top: 8px; margin-top: 0; }
+    .cat-section-header .label { margin-bottom: 10px; }
+    .cat-section-header h3 {
+      font-family: var(--font-display);
+      font-size: clamp(22px, 3vw, 34px);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+    .cat-section-header__desc {
+      font-size: 15px;
+      line-height: 1.75;
+      color: rgba(237,233,227,0.6);
+      max-width: 540px;
+    }
+    .cat-section-header__cta { flex-shrink: 0; }
+
+    /* ── Product card upgrade ── */
+    .product-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      transition: border-color 0.2s, transform 0.2s;
+      cursor: pointer;
+    }
+    .product-card:hover { border-color: rgba(230,0,35,0.4); transform: translateY(-2px); }
+    .product-card__img {
+      aspect-ratio: 1;
+      overflow: hidden;
+      background: var(--surface-2);
+      position: relative;
+    }
+    .product-card__img img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 12px;
+      transition: transform 0.4s ease;
+      display: block;
+    }
+    .product-card:hover .product-card__img img { transform: scale(1.04); }
+    .product-card__badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: var(--accent);
+      color: #090909;
+      font-family: var(--font-display);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 5px 10px;
+      z-index: 1;
+    }
+    .product-card__body { padding: 20px 20px 22px; }
+    .product-card__brand {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    .product-card__name {
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 8px;
+      line-height: 1.25;
+    }
+    .product-card__price {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+    .product-card__cta {
+      width: 100%;
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: var(--font-display);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 12px;
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s, color 0.2s;
+    }
+    .product-card__cta:hover { background: var(--accent); border-color: var(--accent); color: #090909; }
+
+    /* ── Tabs ── */
+    .product-tabs { display: flex; gap: 2px; flex-wrap: wrap; margin-bottom: 8px; }
+    .product-tab {
+      padding: 11px 22px;
+      font-family: var(--font-display);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.15s;
+      white-space: nowrap;
+    }
+    .product-tab:hover { color: var(--text); border-color: rgba(237,233,227,0.3); }
+    .product-tab.active { background: var(--accent); border-color: var(--accent); color: #090909; }
+
+    /* Mobile: horizontal scroll bar instead of wrapping */
+    @media (max-width: 768px) {
+      .product-tabs {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        overflow-y: hidden;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        gap: 8px;
+        margin-left: calc(-1 * var(--px));
+        margin-right: calc(-1 * var(--px));
+        padding: 0 var(--px) 4px;
+        margin-bottom: 32px;
+        mask-image: linear-gradient(to right, transparent 0, #000 16px, #000 calc(100% - 32px), transparent 100%);
+        -webkit-mask-image: linear-gradient(to right, transparent 0, #000 16px, #000 calc(100% - 32px), transparent 100%);
+      }
+      .product-tabs::-webkit-scrollbar { display: none; }
+      .product-tab { flex-shrink: 0; padding: 10px 16px; font-size: 11px; }
+    }
+
+    /* ── Grid ── */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2px;
+    }
+    @media (max-width: 1100px) { .product-grid { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 768px)  { .product-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 480px)  { .product-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 768px) {
+      .cat-section-header { flex-direction: column; align-items: flex-start; gap: 20px; }
+    }
+  </style>
+</head>
+<body class="no-scroll">
+
+<!-- AGE GATE -->
+<div id="age-gate" class="age-gate">
+  <div class="age-gate__box">
+    <div class="age-gate__logo"><img src="img/hop-logo.png" alt="House of Pipes" class="hop-logo" /></div>
+    <div class="age-gate__divider"></div>
+    <h2 class="age-gate__title">Are you 21+?</h2>
+    <p class="age-gate__sub">You must be 21 years or older to enter this site.</p>
+    <div class="age-gate__btns">
+      <button id="age-yes" class="age-gate__yes">Yes, I'm 21+</button>
+      <button id="age-no" class="age-gate__no">No, Exit</button>
+    </div>
+    <p class="age-gate__legal">By entering you agree to our Terms of Service. Nicotine products are addictive.</p>
+  </div>
+</div>
+
+<!-- ANNOUNCE BAR -->
+<div class="bar">
+  <span class="bar__msg bar__msg--active">Same-day delivery in 10 locations &mdash; <a href="delivery.html">Order Now &rarr;</a></span>
+  <span class="bar__msg">Authorized Puffco Dealer &mdash; Largest Selection in Oregon</span>
+  <span class="bar__msg">4.9&#9733; across 3,159 Google Reviews</span>
+</div>
+
+<!-- NAV -->
+<nav class="nav nav--scrolled" id="nav">
+  <div class="wrap nav__inner">
+    <a href="index.html" class="nav__logo"><img src="img/hop-logo.png" alt="House of Pipes" class="hop-logo" /></a>
+    <ul class="nav__links">
+      <li><a href="products.html" style="color:var(--accent);">Products</a></li>
+      <li><a href="locations.html">Locations</a></li>
+      <li><a href="delivery.html">Delivery</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+    <div class="nav__right">
+      <button class="nav__cart-btn" data-shop="main">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        Shop Now
+      </button>
+      <button class="nav__hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<!-- MOBILE NAV -->
+<div class="mobile-nav" id="mobile-nav">
+  <ul class="mobile-nav__links">
+    <li><a href="products.html">Products</a></li>
+    <li><a href="locations.html">Locations</a></li>
+    <li><a href="delivery.html">Delivery</a></li>
+    <li><a href="about.html">About</a></li>
+  </ul>
+  <div class="mobile-nav__cta"><button class="btn btn--primary" style="width:100%;justify-content:center;" data-shop="main">Shop Now</button></div>
+</div>
+
+<main class="page">
+
+  <!-- PAGE HERO -->
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="label reveal">100+ Brands &nbsp;·&nbsp; 1,000+ SKUs</p>
+      <h1 class="reveal reveal-delay-1">The Shelf.<br /><span class="text-accent">Curated.</span></h1>
+      <p class="reveal reveal-delay-2" style="font-size:clamp(16px,2vw,18px);color:rgba(237,233,227,0.6);max-width:520px;margin-top:20px;line-height:1.7;">Over 18 years we've refined exactly what belongs on the shelf and what doesn't. Every brand here earned it.</p>
+    </div>
+  </section>
+
+  <!-- PRODUCTS -->
+  <section class="products-section" style="background:var(--black);border-top:none;padding-top:0;">
+    <div class="wrap">
+
+      <!-- TABS -->
+      <p class="scroll-hint">Scroll &rarr;</p>
+      <div class="product-tabs reveal" style="padding:40px 0 0;">
+        <button class="product-tab active" data-tab="all">All</button>
+        <button class="product-tab" data-tab="puffco">Puffco</button>
+        <button class="product-tab" data-tab="vapes">Vapes</button>
+        <button class="product-tab" data-tab="glass">Water Pipes</button>
+        <button class="product-tab" data-tab="tobacco">Tobacco</button>
+        <button class="product-tab" data-tab="mushroom">Functional Wellness</button>
+        <button class="product-tab" data-tab="kratom">Kratom</button>
+        <button class="product-tab" data-tab="accessories">Accessories</button>
+      </div>
+
+      <div class="product-grid">
+
+        <!-- ── PUFFCO ─────────────────────────────────────── -->
+        <div class="cat-section-header" data-category-header="puffco">
+          <div>
+            <p class="label">Authorized Retailer</p>
+            <h3>The Standard in Premium<br />Concentrate Hardware.</h3>
+            <p class="cat-section-header__desc">We're one of the few authorized Puffco retailers in Oregon — meaning authentic hardware, full warranty support, and staff trained directly by Puffco. Not just reading the box.</p>
+          </div>
+          <div class="cat-section-header__cta">
+            <button class="btn btn--outline" data-shop="main" data-shop-url="https://direct.saucey.com/shop/house-of-pipes/category/non-disposable-vapes">Shop All Puffco &rarr;</button>
+          </div>
+        </div>
+
+        <div class="product-card" data-category="puffco">
+          <div class="product-card__img" style="background:#0d0d0d;">
+            <span class="product-card__badge">Best Seller</span>
+            <img src="https://www.puffco.com/cdn/shop/files/PeakProOnyxLeft3Quarter3DXL.png?v=1763407824" alt="Puffco Peak Pro" loading="lazy" />
+          </div>
+          <div class="product-card__body">
+            <div class="product-card__brand">Puffco</div>
+            <div class="product-card__name">Peak Pro</div>
+            <div class="product-card__price">$399.00</div>
+            <button class="product-card__cta" data-shop="main" data-shop-url="https://direct.saucey.com/shop/house-of-pipes/category/non-disposable-vapes">Shop Now &rarr;</button>
+          </div>
+        </div>
+
+        <div class="product-card" data-category="puffco">
+          <div class="product-card__img" style="background:#0d0d0d;">
+            <img src="https://www.puffco.com/cdn/shop/files/Proxy_-Onyx_-Profile_-Left.png?v=1764658788" alt="Puffco Proxy" loading="lazy" />
+          </div>
+          <div class="product-card__body">
+            <div class="product-card__brand">Puffco</div>
+            <div class="product-card__name">Proxy Device</div>
+            <div class="product-card__price">$299.00</div>
+            <button class="product-card__cta" data-shop="main" data-shop-url="https://direct.saucey.com/shop/house-of-pipes/category/non-disposable-vapes">Shop Now &rarr;</button>
+          </div>
+        </div>
+
+        <div class="product-card" data-category="puffco">
+          <div class="product-card__img" style="background:#0d0d0d;">
+            <img src="https://www.puffco.com/cdn/shop/files/842432102-hot-knife-v2-onyx-cap-on.png?v=1772808486" alt="Puffco Hot Knife" loading="lazy" />
+          </div>
+          <div class="product-card__body">
+            <div class="product-card__brand">Puffco</div>
+            <div class="product-card__name">Hot Knife</div>
+            <div class="product-card__price">$74.00</div>
+            <button class="product-card__cta" data-shop="main" data-shop-url="https://direct.saucey.com/shop/house-of-pipes/category/non-disposable-vapes">Shop Now &rarr;</button>
+          </div>
+        </div>
+
+        <div class="product-card" data-category="puffco">
+          <div class="product-card__img" style="background:#0d0d0d;">
+            <span class="product-card__badge">New</span>
+            <img src="https://www.puffco.com/cdn/shop/files/ProxyOnly_0000_Pivot_-Onyx_-Font-Facing_-Light-On.png?v=1763421697" alt="Puffco Pivot" loading="lazy" />
+          </div>
+          <div class="product-card__body">
+            <div class="product-card__brand">Puffco</div>
+            <div class="product-card__name">Pivot</div>
+            <div class="product-card__price">$149.00</div>
+            <button class="product-card__cta" data-shop="main" data-shop-url="https://direct.saucey.com/shop/house-of-pipes/category/non-disposable-vapes">Shop Now &rarr;</button>
+          </div>
+        </div>
+
+        <!-- ── VAPES ──────────────────────────────────────── -->
+        <div class="cat-section-header" data-category-header="vapes">
+          <div>
+            <p class="label">50+ Flavors, Always Fresh</p>
+            <h3>Disposable Vapes.<br />Top Brands, Full Selection.</h3>
+            <p class="cat-section-header__desc">We stock the highest-puff disposables that actually deliver — RAZ, Geek Bar Pulse, FASTA, UT Bar, FOGER, EBCREATE, and more. Rotated constantly so you always get what's new.</p>
+          </div>
+          <div class="cat-section-header__cta">
+            <button class="btn btn--outline" data-shop="main" data-shop-url="https://direct.saucey.com/shop/house-of-pipes/category/disposable-vapes">Shop All Vapes &rarr;</button>
+          </div>
+        </div>
+
+        <div class="product-card" data-category="vapes">
+          <div class="product-card__img">
+            <img src="https://assets.cdn.filesafe.space/od1vIzxWwbmQRE7xrqvt/media/69a52465753f151ad295bc54.webp" alt="RAZ TN9000" loading="lazy" />
+          </div>
+          <div class="product-card__body">
+            <div class="product-card__brand">RAZ</div>
+            <div class="product-card__name">TN9000 Disposable</div>
+            <div class="product-card__price">$35.00</div>
+            <button class="product-card__cta" data-shop="main" data-shop-url="https://direct.saucey.com/shop/house-of-pipes/category/disposable-vapes">Shop Now &rarr;</button>
+          </div>
+        </div>
+
+        <div class="product-card" data-category="vapes">
+          <div class="product-card__img">
+            <img src="https://assets.cdn.filesafe.space/od1vIzxWwbmQRE7xrqvt/media/69a52465133a4080a4a730bf.webp" alt="FASTA 12000" loading="lazy" />
+          </div>
+          <div class="product-card__body">
+            <div class="product-card__brand">FASTA</div>
+            <div class="product-card__name">12000 Disposable</div>
+            <div class="product-card__price">$35.00</div>
+            <button class="product-card__cta" data-shop="main" data-shop-url="https://direct.saucey.com/shop/house-of-pipes/category/disposable-vapes">Shop Now &rarr;</button>
+          </div>
+        </div>
+
+        <div class="product-card" data-category="vapes">
+          <div class="product-card__img">
+            <img src="https://assets.cdn.filesafe.space/od1vIzxWwbmQRE7xrqvt/media/69a52465133a40ed54a730c0.webp" alt="UT Bar 6000" loading="lazy" />
+          </div>
+          <div class="product-card__body">
+            <div class="product-card__brand">UT Bar</div>
+            <div class="product-card__name">6000 Puff Disposable</div>
+            <div class="product-card__price">$35.00</div>
+            <button class="product-card__cta" data-shop="main" data-shop-url="https://direct.saucey.com/shop/house-of-pipes/category/disposable-vapes">Shop Now &rarr;</button>
+          </div>
+        </div>
+
+        <div class="product-card" data-category="vapes">
+          <div class="product-card__img">
+            <img src="https://assets.cdn.filesafe.space/od1vIzxWwbmQRE7xrqvt/media/69a52465133a4050fda730c4.webp" alt="FOGER 8000" loading="lazy" />
+          </div>
+          <div class="product-card__body">
+            <div class="product-card__brand">FOGER</div>
+            <div class="product-card__name">8000 Disposable</div>
+            <div class="product-card__price">$30.00</div>
+            <button class="product-card__cta" data-shop="main" data-shop-url="https://direct.saucey.com/shop/house-of-pipes/category/disposable-vapes">Shop Now &rarr;</button>
+          </div>
+        </div>
+
+        <div class="product-card" data-category="vapes">
+          <div class="product-card__img">
+            <span class="product-card__badge">New</span>
+            <img src="https://assets.cdn.filesafe.space/od1vIzxWwbmQRE7xrqvt/media/69a52465753f1517ad95bc55.webp" alt="EBCREATE Vape" loading="lazy" />
+          </div>
+          <div class="product-card__body">
+            <div class="product-card__brand">EBCREATE</div>
+            <div class="product-card__name">Disposable Vape</div>
+            <div class="product-card__price">$32.00</div>
+            <button class="product-card__cta" data-shop="main" data-shop-url="https://direct.saucey.com/shop/house-of-pipes/category/disposable-vapes">Shop Now &rarr;</button>
+          </div>
+        </div>
+
+        <!-- ── WATER PIPES / GLASS ────────────────────────── -->
+        <div class="cat-section-header" data-category-header="glass">
+          <div>
+            <p class="label">Local &amp; International Artists</p>
+            <h3>Glass Curated for<br />Quality and Function.</h3>
+            <p class="cat-section-header__desc">From entry-level beakers to hand-crafted art pieces, every pipe on our shelf earned its spot. We feature work from local Oregon blowers alongside internationally recognized glass artists.</p>
+          </div>
+          <div class="cat-section-header__cta">
+            <button class="btn btn--outline" data-shop="main" data-shop-url="https://direct.saucey.com/shop/house-of-pipes/category/water-pipes">Shop All Glass &rarr;</button>
+          </div>
+        </div>
+
+        <div class="product-card" data-category="glass">
+          <div class="product-card__img">
+            <img src="https://www.grasscity.com/cdn/shop/files/AC8001-RY_1.jpg?v=1769793386&width=750" alt="Glass Beaker Bong" loading="lazy" />
+          </div>
+          <div class="product-card__body">
+            <div class="product-card__brand">House of Pipes</div>
+            <div class="product-card__name">Glass Beaker Bong</div>
+            <div class="product-card__price">$135.00</div>
+            <button class="product-card__cta" data-shop="main" data-shop-url="https://direct.saucey.com/shop/house-of-pipes/category/water-pipes">Shop Now &rarr;</button>
+          </div>
+        </div>
+
+        <div class="product-card" data-category="glass">
+          <div class="product-card__img">
+            <img src="https://www.grasscity.com/cdn/shop/files/wp-04_2_1.jpg?v=1769558509&width=750" alt="Mini Bubbler" loading="lazy" />
+          </div>
+          <div class="product-card__body">
+            <div class="product-card__brand">House of Pipes</div>
+            <div class="product-card__name">Mini Bubbler</div>
+            <div class="product-card__price">$45.00</div>
+            <button class="product-card__cta" data-shop="main" data-shop-url="https://direct.saucey.com/shop/house-of-pipes/category/water-pipes">Shop Now &rarr;</button>
+          </div>
+        </div>
+
+        <div class="product-card" data-category="glass">
+          <div class="product-card__img">
+            <img src="https://www.grasscity.com/cdn/shop/files/RL2376-BLACK_BT-2637-S.webp?v=1769793386&width=750" alt="Straight Tube Water Pipe" loading="lazy" />
+          </div>
+          <div class="product-card__body">
+            <div class="product-card__brand">House of Pipes</div>
+            <div class="product-card__name">Straight Tube Bong</div>
+            <div class="product-card__price">$35.00</div>
+            <button class="product-card__cta" data-shop="main" data-shop-url="https://direct.saucey.com/shop/house-of-pipes/category/water-pipes">Shop Now &rarr;</button>
+          </div>
+        </div>
+
+        <div class="product-card" data-category="glass">
+          <div class="product-card__img">
+            <img src="https://www.grasscity.com/cdn/shop/files/hp4-51_3_1_1.jpg?v=1769564871&width=750" alt="Spoon Pipe" loading="lazy" />
+          </div>
+          <div class="product-card__body">
+            <div class="product-card__brand">House of Pipes</div>
+            <div class="product-card__name">Glass Spoon Pipe</div>
+            <div class="product-card__price">$25.00</div>
+            <button class="product-card__cta" data-shop="main" data-shop-url="https://direct.saucey.com/shop/house-of-pipes/category/water-pipes">Shop Now &rarr;</button>
+          </div>
+        </div>
+
+        <!-- ── TOBACCO ─────────────────────────────────────── -->
+        <div class="cat-section-header" data-category-header="tobacco">
+          <div>
+            <p class="label">Classic Selections</p>
+            <h3>Hookah, Shisha &amp;<br />Tobacco Essentials.</h3>
+            <p class="cat-section-header__desc">Al Fakher, Adalya, and more — stocked in the flavors people actually order. Plus hookah hardware, natural charcoal, flavored tobacco, and everything you need for a proper session.</p>
+          </div>
+          <div class="cat-section-header__cta">
+            <button class="btn btn--outline" data-shop="main" data-shop-url="https://direct.saucey.com/shop/house-of-pipes/category/tobacco">Shop All Tobacco &rarr;</button>
+          </div>
+        </div>
+
+        <div class="product-card" data-category="tobacco">
+          <div class="product-card__img">
+            <img src="https://assets.cdn.filesafe.space/od1vIzxWwbmQRE7xrqvt/media/69a4e30c95735c63434c082e.webp" alt="Al Fakher Shisha" loading="lazy" />
+          </div>
+          <div class="product-card__body">
+            <div class="product-card__brand">Al Fakher</div>
+            <div class="product-card__name">Flavored Shisha 250g</div>
+            <div class="product-card__price">$21.99</div>
+            <button class="product-card__cta" data-shop="main" data-shop-url="https://direct.saucey.com/shop/house-of-pipes/category/flavored-tobacco">Shop Now &rarr;</button>
+          </div>
+        </div>
+
+        <div class="product-card" data-category="tobacco">
+          <div class="product-card__img">
+            <img src="https://www.grasscity.com/cdn/shop/files/kompact_front_transparentbg600px_540x_1_1.jpg?v=1769559295&width=750" alt="Hookah Set" loading="lazy" />
+          </div>
+          <div class="product-card__body">
+            <div class="product-card__brand">House of Pipes</div>
+            <div class="product-card__name">Hookah Set</div>
+            <div class="product-card__price">$49.99</div>
+            <button class="product-card__cta" data-shop="main" data-shop-url="https://direct.saucey.com/shop/house-of-pipes/category/tobacco-water-pipe">Shop Now &rarr;</button>
+          </div>
+        </div>
+
+        <div class="product-card" data-category="tobacco">
+          <div class="product-card__img">
+            <img src="https://assets.cdn.filesafe.space/od1vIzxWwbmQRE7xrqvt/media/69a4f090b617a7bb79611db7.webp" alt="Hookah Charcoal" loading="lazy" />
+          </div>
+          <div class="product-card__body">
+            <div class="product-card__brand">House of Pipes</div>
+            <div class="product-card__name">Natural Hookah Charcoal</div>
+            <div class="product-card__price">$12.99</div>
+            <button class="product-card__cta" data-shop="main" data-shop-url="https://direct.saucey.com/shop/house-of-pipes/category/hookah-charcoal">Shop Now &rarr;</button>
+          </div>
+        </div>
+
+        <!-- ── MUSHROOMS ───────────────────────────────────── -->
+        <div class="cat-section-header" data-category-header="mushroom">
+          <div>
+            <p class="label">Functional Wellness</p>
+            <h3>Functional Mushroom<br />Supplements.</h3>
+            <p class="cat-section-header__desc">Gummies, capsules, and tinctures made from lion's mane, reishi, cordyceps, and more. Lab-tested, third-party verified, and sourced from suppliers we've actually vetted.</p>
+          </div>
+          <div class="cat-section-header__cta">
+            <button class="btn btn--outline" data-shop="main" data-shop-url="https://direct.saucey.com/shop/house-of-pipes/category/mushroom">Shop Functional Wellness &rarr;</button>
+          </div>
+        </div>
+
+        <div class="product-card" data-category="mushroom">
+          <div class="product-card__img">
+            <img src="https://assets.cdn.filesafe.space/od1vIzxWwbmQRE7xrqvt/media/69a7d13a4b6c775bfef09e4c.webp" alt="Mushroom Gummies" loading="lazy" />
+          </div>
+          <div class="product-card__body">
+            <div class="product-card__brand">House of Pipes</div>
+            <div class="product-card__name">Mushroom Gummies</div>
+            <div class="product-card__price">From $24.99</div>
+            <button class="product-card__cta" data-shop="main" data-shop-url="https://direct.saucey.com/shop/house-of-pipes/category/mushroom">Shop Now &rarr;</button>
+          </div>
+        </div>
+
+        <div class="product-card" data-category="mushroom">
+          <div class="product-card__img">
+            <span class="product-card__badge">21+ SKUs</span>
+            <img src="https://assets.cdn.filesafe.space/od1vIzxWwbmQRE7xrqvt/media/68d49a502c411b61e0cc4c68.jpeg" alt="Mushroom Capsules" loading="lazy" />
+          </div>
+          <div class="product-card__body">
+            <div class="product-card__brand">House of Pipes</div>
+            <div class="product-card__name">Mushroom Capsules</div>
+            <div class="product-card__price">From $29.99</div>
+            <button class="product-card__cta" data-shop="main" data-shop-url="https://direct.saucey.com/shop/house-of-pipes/category/mushroom">Shop Now &rarr;</button>
+          </div>
+        </div>
+
+        <!-- ── KRATOM ──────────────────────────────────────── -->
+        <div class="cat-section-header" data-category-header="kratom">
+          <div>
+            <p class="label">160+ Strains In Stock</p>
+            <h3>Quality Kratom.<br />No Fillers.</h3>
+            <p class="cat-section-header__desc">Powder, capsules, and extracts across 160+ SKUs. We carry the brands with consistent alkaloid profiles and real lab documentation. Red, green, white, and gold veins always in stock.</p>
+          </div>
+          <div class="cat-section-header__cta">
+            <button class="btn btn--outline" data-shop="main" data-shop-url="https://direct.saucey.com/shop/house-of-pipes/category/kratom">Shop All Kratom &rarr;</button>
+          </div>
+        </div>
+
+        <div class="product-card" data-category="kratom">
+          <div class="product-card__img">
+            <img src="https://assets.cdn.filesafe.space/od1vIzxWwbmQRE7xrqvt/media/68f82afc84a9d63ba9791757.webp" alt="Kratom Powder" loading="lazy" />
+          </div>
+          <div class="product-card__body">
+            <div class="product-card__brand">House of Pipes</div>
+            <div class="product-card__name">Kratom Powder</div>
+            <div class="product-card__price">From $19.99</div>
+            <button class="product-card__cta" data-shop="main" data-shop-url="https://direct.saucey.com/shop/house-of-pipes/category/kratom">Shop Now &rarr;</button>
+          </div>
+        </div>
+
+        <div class="product-card" data-category="kratom">
+          <div class="product-card__img">
+            <span class="product-card__badge">160+ SKUs</span>
+            <img src="https://assets.cdn.filesafe.space/od1vIzxWwbmQRE7xrqvt/media/68d0a90e1b836a235a3aef17.png" alt="Kratom Capsules" loading="lazy" />
+          </div>
+          <div class="product-card__body">
+            <div class="product-card__brand">House of Pipes</div>
+            <div class="product-card__name">Kratom Capsules</div>
+            <div class="product-card__price">From $24.99</div>
+            <button class="product-card__cta" data-shop="main" data-shop-url="https://direct.saucey.com/shop/house-of-pipes/category/kratom">Shop Now &rarr;</button>
+          </div>
+        </div>
+
+        <!-- ── ACCESSORIES ─────────────────────────────────── -->
+        <div class="cat-section-header" data-category-header="accessories">
+          <div>
+            <p class="label">Session Essentials</p>
+            <h3>Everything to<br />Complete Your Setup.</h3>
+            <p class="cat-section-header__desc">Grinders, butane, torches, rolling trays, papers, and lighters. The brands people actually reach for — RAW, Clipper, Vector, and more. The basics, always in stock.</p>
+          </div>
+          <div class="cat-section-header__cta">
+            <button class="btn btn--outline" data-shop="main" data-shop-url="https://direct.saucey.com/shop/house-of-pipes/category/smoke-accessories">Shop All Accessories &rarr;</button>
+          </div>
+        </div>
+
+        <div class="product-card" data-category="accessories">
+          <div class="product-card__img">
+            <img src="https://www.grasscity.com/cdn/shop/files/m116bk.jpg?v=1769793386&width=750" alt="4-Part Grinder" loading="lazy" />
+          </div>
+          <div class="product-card__body">
+            <div class="product-card__brand">House of Pipes</div>
+            <div class="product-card__name">4-Part Grinder</div>
+            <div class="product-card__price">$25.00</div>
+            <button class="product-card__cta" data-shop="main" data-shop-url="https://direct.saucey.com/shop/house-of-pipes/category/smoke-accessories">Shop Now &rarr;</button>
+          </div>
+        </div>
+
+        <div class="product-card" data-category="accessories">
+          <div class="product-card__img">
+            <img src="https://www.grasscity.com/cdn/shop/files/whip-it-ion-lite-torch-lighter_black-1.jpg?v=1769551624&width=750" alt="Butane Torch" loading="lazy" />
+          </div>
+          <div class="product-card__body">
+            <div class="product-card__brand">Vector</div>
+            <div class="product-card__name">Butane Torch</div>
+            <div class="product-card__price">$29.99</div>
+            <button class="product-card__cta" data-shop="main" data-shop-url="https://direct.saucey.com/shop/house-of-pipes/category/butane">Shop Now &rarr;</button>
+          </div>
+        </div>
+
+        <div class="product-card" data-category="accessories">
+          <div class="product-card__img">
+            <img src="https://www.grasscity.com/cdn/shop/files/h5073.jpg?v=1769548805&width=750" alt="Rolling Tray" loading="lazy" />
+          </div>
+          <div class="product-card__body">
+            <div class="product-card__brand">RAW</div>
+            <div class="product-card__name">Rolling Tray</div>
+            <div class="product-card__price">$15.00</div>
+            <button class="product-card__cta" data-shop="main" data-shop-url="https://direct.saucey.com/shop/house-of-pipes/category/smoke-accessories">Shop Now &rarr;</button>
+          </div>
+        </div>
+
+        <div class="product-card" data-category="accessories">
+          <div class="product-card__img">
+            <img src="https://www.grasscity.com/cdn/shop/files/hl1080b.jpg?v=1769548695&width=633" alt="Refillable Lighter" loading="lazy" />
+          </div>
+          <div class="product-card__body">
+            <div class="product-card__brand">Clipper</div>
+            <div class="product-card__name">Refillable Lighter</div>
+            <div class="product-card__price">$8.00</div>
+            <button class="product-card__cta" data-shop="main" data-shop-url="https://direct.saucey.com/shop/house-of-pipes/category/smoke-accessories">Shop Now &rarr;</button>
+          </div>
+        </div>
+
+      </div><!-- /product-grid -->
+    </div>
+  </section>
+
+  <!-- CTA BAND -->
+  <section style="background:var(--surface);border-top:1px solid var(--border);padding:80px var(--px);text-align:center;">
+    <div class="wrap">
+      <p class="label reveal">Same-Day Available</p>
+      <h2 class="reveal reveal-delay-1">Want It Today?</h2>
+      <p class="reveal reveal-delay-2" style="max-width:420px;margin:16px auto 40px;">Order online and get same-day delivery to your door in 10 locations across Oregon and Washington.</p>
+      <a href="delivery.html" class="btn btn--primary reveal reveal-delay-3">Check Delivery Zones &rarr;</a>
+    </div>
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__top">
+      <div><div class="footer__brand-logo"><img src="img/hop-logo.png" alt="House of Pipes" class="hop-logo" /></div><p class="footer__tagline">Oregon's most trusted smoke shop for over 18 years. 26 locations. Same-day delivery.</p><div class="footer__sms"><p class="footer__sms-label">Get weekly deals by text</p><div class="footer__sms-row"><input type="tel" class="footer__sms-input" placeholder="Your phone number" inputmode="numeric" /><button class="footer__sms-btn">Text Me Deals</button></div><p class="footer__sms-fine">No spam. Text STOP to opt out. 21+ only.</p></div><div class="footer__social"></div></div>
+      <div class="footer__col"><h5>Shop</h5><ul><li><a href="products.html">All Products</a></li><li><a href="#" data-shop="main" data-shop-url="https://direct.saucey.com/shop/house-of-pipes/category/non-disposable-vapes">Puffco</a></li><li><a href="#" data-shop="main" data-shop-url="https://direct.saucey.com/shop/house-of-pipes/category/disposable-vapes">Vapes</a></li><li><a href="#" data-shop="main" data-shop-url="https://direct.saucey.com/shop/house-of-pipes/category/water-pipes">Water Pipes</a></li></ul></div>
+      <div class="footer__col"><h5>Visit</h5><ul><li><a href="locations.html">All Locations</a></li><li><a href="delivery.html">Delivery</a></li><li><a href="about.html">About</a></li></ul></div>
+      <div class="footer__col"><h5>Info</h5><ul><li><a href="tel:9713566866">(971) 356-6866</a></li><li><a href="mailto:info@houseofpipes.com">info@houseofpipes.com</a></li><li style="color:var(--muted);font-size:13px;margin-top:8px;">Mon–Sun: 9AM–10PM</li></ul></div>
+    </div>
+    <div class="footer__bottom"><p class="footer__copy">&copy; <span id="yr"></span> House of Pipes.</p><span class="footer__age">&#10003; 21+ Only</span></div>
+  </div>
+</footer>
+
+<!-- CART DRAWER -->
+<div class="drawer-overlay" id="drawer-overlay"></div>
+<div class="cart-drawer" id="cart-drawer">
+  <div class="cart-drawer__head">
+    <span class="cart-drawer__title">Shop House of Pipes</span>
+    <button class="cart-drawer__close" id="drawer-close">&times;</button>
+  </div>
+  <div class="cart-drawer__zone-bar" id="drawer-zone-bar" style="display:none;"></div>
+  <div class="cart-drawer__body">
+    <div class="cart-drawer__loading" id="cart-loading"><div class="spinner"></div><p>Loading store...</p></div>
+    <iframe id="cart-iframe" class="cart-drawer__iframe" src="" title="House of Pipes Shop" sandbox="allow-same-origin allow-scripts allow-forms allow-popups allow-top-navigation-by-user-activation"></iframe>
+  </div>
+  <div class="cart-drawer__footer"><p>Powered by House of Pipes &nbsp;|&nbsp; 21+ Only &nbsp;|&nbsp; Secure Checkout</p></div>
+</div>
+
+<div id="page-transition" class="page-transition"></div>
+<script src="js/main.js"></script>
+<div class="mobile-sticky-cta" id="mobile-sticky-cta">
+  <button class="mobile-sticky-cta__btn mobile-sticky-cta__btn--primary" data-shop="main">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+    Shop Now
+  </button>
+  <a class="mobile-sticky-cta__btn mobile-sticky-cta__btn--ghost" href="delivery.html">Get It Delivered</a>
+</div>
+<script>
+// Update product tab JS to show/hide category section headers too
+(function() {
+  const tabs = document.querySelectorAll('.product-tab');
+  const cards = document.querySelectorAll('.product-card[data-category]');
+  const headers = document.querySelectorAll('.cat-section-header[data-category-header]');
+  if (!tabs.length) return;
+
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      tabs.forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      const cat = tab.dataset.tab;
+
+      headers.forEach(h => {
+        h.style.display = (cat === 'all' || h.dataset.categoryHeader === cat) ? '' : 'none';
+      });
+      cards.forEach(c => {
+        c.style.display = (cat === 'all' || c.dataset.category === cat) ? '' : 'none';
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>

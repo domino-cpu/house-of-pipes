@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Locations — House of Pipes</title>
+  <meta name="description" content="Find your nearest House of Pipes smoke shop. 26 locations across Oregon and Washington." />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="img/hop-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/main.css" />
+  <meta property="og:title" content="Store Locations — House of Pipes" />
+  <meta property="og:description" content="Find a House of Pipes near you. 26 locations across Oregon & Washington. Open Mon–Sun 9AM–10PM." />
+  <meta property="og:image" content="https://house-of-pipes.vercel.app/img/og-image.png" />
+  <meta property="og:image:width" content="1536" />
+  <meta property="og:image:height" content="1024" />
+  <meta name="twitter:image" content="https://house-of-pipes.vercel.app/img/og-image.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://house-of-pipes.vercel.app/locations.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <style>
+    .locations-hero {
+      padding: clamp(80px,12vw,160px) var(--px) clamp(60px,8vw,100px);
+      border-bottom: 1px solid var(--border);
+      text-align: center;
+    }
+    .locations-hero .label { margin-bottom: 16px; }
+    .locations-hero h1 { max-width: 700px; margin: 0 auto 40px; }
+    .locations-hero .location-search { margin-left: auto; margin-right: auto; }
+    .locations-full { padding: var(--section) var(--px); }
+    .region-label {
+      font-family: var(--font-display);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin: 56px 0 20px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .region-label:first-child { margin-top: 0; }
+    .locations-full-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2px;
+    }
+    .delivery-cta-band {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 80px var(--px);
+      text-align: center;
+    }
+    @media (max-width: 900px) { .locations-full-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 480px) { .locations-full-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body class="no-scroll">
+
+<div id="age-gate" class="age-gate">
+  <div class="age-gate__box">
+    <div class="age-gate__logo"><img src="img/hop-logo.png" alt="House of Pipes" class="hop-logo" /></div>
+    <div class="age-gate__divider"></div>
+    <h2 class="age-gate__title">Are you 21+?</h2>
+    <p class="age-gate__sub">You must be 21 years or older to enter this site.</p>
+    <div class="age-gate__btns"><button id="age-yes" class="age-gate__yes">Yes, I'm 21+</button><button id="age-no" class="age-gate__no">No, Exit</button></div>
+    <p class="age-gate__legal">By entering you agree to our Terms of Service. Nicotine products are addictive.</p>
+  </div>
+</div>
+
+<div class="bar">
+  <span class="bar__msg bar__msg--active">Same-day delivery in 10 locations &mdash; <a href="delivery.html">Order Now &rarr;</a></span>
+  <span class="bar__msg">Authorized Puffco Dealer &mdash; <a href="products.html">Shop Puffco &rarr;</a></span>
+  <span class="bar__msg">4.9&#9733; across 3,159 Google Reviews</span>
+</div>
+
+<nav class="nav nav--scrolled" id="nav">
+  <div class="wrap nav__inner">
+    <a href="index.html" class="nav__logo"><img src="img/hop-logo.png" alt="House of Pipes" class="hop-logo" /></a>
+    <ul class="nav__links">
+      <li><a href="products.html">Products</a></li>
+      <li><a href="locations.html" style="color:var(--accent);">Locations</a></li>
+      <li><a href="delivery.html">Delivery</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+    <div class="nav__right">
+      <button class="nav__cart-btn" data-shop="main">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        Shop Now
+      </button>
+      <button class="nav__hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<div class="mobile-nav" id="mobile-nav">
+  <ul class="mobile-nav__links">
+    <li><a href="products.html">Products</a></li>
+    <li><a href="locations.html">Locations</a></li>
+    <li><a href="delivery.html">Delivery</a></li>
+    <li><a href="about.html">About</a></li>
+  </ul>
+  <div class="mobile-nav__cta"><button class="btn btn--primary" style="width:100%;justify-content:center;" data-shop="main">Shop Now</button></div>
+</div>
+
+<main class="page">
+
+  <section class="locations-hero">
+    <div class="wrap">
+      <p class="label reveal">Oregon &amp; Washington</p>
+      <h1 class="reveal reveal-delay-1">We're Everywhere<br /><span class="text-accent">You Are.</span></h1>
+      <div class="location-search reveal reveal-delay-2" style="max-width:520px;">
+        <input type="text" id="location-search" placeholder="Search by city..." />
+        <button id="location-search-btn">Search</button>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="locations-full">
+    <div class="wrap">
+
+      <div class="locations-hours-callout reveal">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        <span>All locations open <strong>Mon–Sun: 9AM–10PM</strong></span>
+      </div>
+
+      <div class="region-label reveal">Portland Metro</div>
+      <div class="locations-full-grid">
+        <div class="location-card reveal" data-city="portland"><div class="location-card__city">Portland — NE Broadway</div><div class="location-card__addr">923–925 NE Broadway St, Portland OR 97232</div><a href="https://maps.google.com/?q=925+NE+Broadway+Portland+OR" target="_blank" rel="noopener" class="location-card__link">Get Directions &rarr;</a></div>
+        <div class="location-card reveal reveal-delay-1" data-city="portland"><div class="location-card__city">Portland — SE Division</div><div class="location-card__addr">2038 SE Division St, Suite AB, Portland OR</div><a href="https://maps.google.com/?q=2038+SE+Division+Portland+OR" target="_blank" rel="noopener" class="location-card__link">Get Directions &rarr;</a></div>
+        <div class="location-card reveal reveal-delay-2" data-city="portland"><div class="location-card__city">Portland — SE Hawthorne</div><div class="location-card__addr">4119 SE Hawthorne Blvd, Portland OR</div><a href="https://maps.google.com/?q=4119+SE+Hawthorne+Portland+OR" target="_blank" rel="noopener" class="location-card__link">Get Directions &rarr;</a></div>
+        <div class="location-card reveal reveal-delay-3" data-city="portland"><div class="location-card__city">Portland — SE 82nd</div><div class="location-card__addr">7035 SE 82nd Ave, Portland OR 97206</div><a href="https://maps.google.com/?q=7035+SE+82nd+Portland+OR" target="_blank" rel="noopener" class="location-card__link">Get Directions &rarr;</a></div>
+        <div class="location-card reveal" data-city="portland"><div class="location-card__city">Portland — NW St. Helens</div><div class="location-card__addr">11080 NW St Helens Rd, Suite 1039, Portland OR</div><a href="https://maps.google.com/?q=11080+NW+St+Helens+Rd+Portland+OR" target="_blank" rel="noopener" class="location-card__link">Get Directions &rarr;</a></div>
+        <div class="location-card reveal reveal-delay-1" data-city="portland"><div class="location-card__city">Portland — SE Powell</div><div class="location-card__addr">17120 SE Powell Blvd, Suite B, Portland OR</div><a href="https://maps.google.com/?q=17120+SE+Powell+Blvd+Portland+OR" target="_blank" rel="noopener" class="location-card__link">Get Directions &rarr;</a></div>
+        <div class="location-card reveal reveal-delay-2" data-city="gresham"><div class="location-card__city">Gresham</div><div class="location-card__addr">901 SW Highland Dr, Suite F, Gresham OR</div><a href="https://maps.google.com/?q=901+SW+Highland+Dr+Gresham+OR" target="_blank" rel="noopener" class="location-card__link">Get Directions &rarr;</a></div>
+        <div class="location-card reveal reveal-delay-3" data-city="milwaukie"><div class="location-card__city">Milwaukie</div><div class="location-card__addr">17185 SE McLoughlin Blvd, Suite D, Milwaukie OR</div><a href="https://maps.google.com/?q=17185+SE+McLoughlin+Blvd+Milwaukie+OR" target="_blank" rel="noopener" class="location-card__link">Get Directions &rarr;</a></div>
+      </div>
+
+      <div class="region-label reveal">West Side</div>
+      <div class="locations-full-grid">
+        <div class="location-card reveal" data-city="beaverton"><div class="location-card__city">Beaverton</div><div class="location-card__addr">8622 SW Hall Blvd, Beaverton OR 97008</div><a href="https://maps.google.com/?q=8622+SW+Hall+Blvd+Beaverton+OR" target="_blank" rel="noopener" class="location-card__link">Get Directions &rarr;</a></div>
+        <div class="location-card reveal reveal-delay-1" data-city="hillsboro"><div class="location-card__city">Hillsboro</div><div class="location-card__addr">5121 SE Tualatin Valley Hwy, Hillsboro OR</div><a href="https://maps.google.com/?q=5121+SE+Tualatin+Valley+Hwy+Hillsboro+OR" target="_blank" rel="noopener" class="location-card__link">Get Directions &rarr;</a></div>
+        <div class="location-card reveal reveal-delay-2" data-city="cornelius"><div class="location-card__city">Cornelius</div><div class="location-card__addr">1886 E Baseline St, Cornelius OR 97113</div><a href="https://maps.google.com/?q=1886+E+Baseline+St+Cornelius+OR" target="_blank" rel="noopener" class="location-card__link">Get Directions &rarr;</a></div>
+        <div class="location-card reveal reveal-delay-3" data-city="wilsonville"><div class="location-card__city">Wilsonville — Boones Ferry</div><div class="location-card__addr">30100 SW Boones Ferry Rd, Wilsonville OR</div><a href="https://maps.google.com/?q=30100+SW+Boones+Ferry+Rd+Wilsonville+OR" target="_blank" rel="noopener" class="location-card__link">Get Directions &rarr;</a></div>
+        <div class="location-card reveal" data-city="wilsonville"><div class="location-card__city">Wilsonville — Citizens Dr</div><div class="location-card__addr">8750 SW Citizens Dr, Suite F, Wilsonville OR</div><a href="https://maps.google.com/?q=8750+SW+Citizens+Dr+Wilsonville+OR" target="_blank" rel="noopener" class="location-card__link">Get Directions &rarr;</a></div>
+      </div>
+
+      <div class="region-label reveal">South / Valley</div>
+      <div class="locations-full-grid">
+        <div class="location-card reveal" data-city="salem"><div class="location-card__city">Salem — Lancaster</div><div class="location-card__addr">605 Lancaster Dr NE, Salem OR</div><a href="https://maps.google.com/?q=605+Lancaster+Dr+NE+Salem+OR" target="_blank" rel="noopener" class="location-card__link">Get Directions &rarr;</a></div>
+        <div class="location-card reveal reveal-delay-1" data-city="salem"><div class="location-card__city">Salem — Commercial</div><div class="location-card__addr">2946 Commercial St SE, Salem OR</div><a href="https://maps.google.com/?q=2946+Commercial+St+SE+Salem+OR" target="_blank" rel="noopener" class="location-card__link">Get Directions &rarr;</a></div>
+        <div class="location-card reveal reveal-delay-2" data-city="oregon city"><div class="location-card__city">Oregon City — Molalla North</div><div class="location-card__addr">410 Molalla Ave, Oregon City OR 97045</div><a href="https://maps.google.com/?q=410+Molalla+Ave+Oregon+City+OR" target="_blank" rel="noopener" class="location-card__link">Get Directions &rarr;</a></div>
+        <div class="location-card reveal reveal-delay-3" data-city="oregon city"><div class="location-card__city">Oregon City — Molalla South</div><div class="location-card__addr">502 Molalla Ave, Oregon City OR 97045</div><a href="https://maps.google.com/?q=502+Molalla+Ave+Oregon+City+OR" target="_blank" rel="noopener" class="location-card__link">Get Directions &rarr;</a></div>
+        <div class="location-card reveal" data-city="happy valley"><div class="location-card__city">Happy Valley — 82nd</div><div class="location-card__addr">9980 SE 82nd Ave, Happy Valley OR</div><a href="https://maps.google.com/?q=9980+SE+82nd+Ave+Happy+Valley+OR" target="_blank" rel="noopener" class="location-card__link">Get Directions &rarr;</a></div>
+        <div class="location-card reveal reveal-delay-1" data-city="happy valley"><div class="location-card__city">Happy Valley — Town Center</div><div class="location-card__addr">15735 SE Town Center Dr, Happy Valley OR</div><a href="https://maps.google.com/?q=15735+SE+Town+Center+Dr+Happy+Valley+OR" target="_blank" rel="noopener" class="location-card__link">Get Directions &rarr;</a></div>
+        <div class="location-card reveal reveal-delay-2" data-city="woodburn"><div class="location-card__city">Woodburn</div><div class="location-card__addr">1537 MT Hood Ave, Suite 109, Woodburn OR</div><a href="https://maps.google.com/?q=1537+MT+Hood+Ave+Woodburn+OR" target="_blank" rel="noopener" class="location-card__link">Get Directions &rarr;</a></div>
+      </div>
+
+      <div class="region-label reveal">Coast</div>
+      <div class="locations-full-grid">
+        <div class="location-card reveal" data-city="astoria"><div class="location-card__city">Astoria</div><div class="location-card__addr">1138 Commercial St, Astoria OR 97103</div><a href="https://maps.google.com/?q=1138+Commercial+St+Astoria+OR" target="_blank" rel="noopener" class="location-card__link">Get Directions &rarr;</a></div>
+        <div class="location-card reveal reveal-delay-1" data-city="seaside"><div class="location-card__city">Seaside</div><div class="location-card__addr">6722 US-575 S Roosevelt Dr, Suite B, Seaside OR</div><a href="https://maps.google.com/?q=S+Roosevelt+Dr+Seaside+OR" target="_blank" rel="noopener" class="location-card__link">Get Directions &rarr;</a></div>
+      </div>
+
+      <div class="region-label reveal">Washington</div>
+      <div class="locations-full-grid">
+        <div class="location-card reveal" data-city="vancouver"><div class="location-card__city">Vancouver — 4th Plain</div><div class="location-card__addr">5210 E 4th Plain Blvd, Vancouver WA</div><a href="https://maps.google.com/?q=5210+E+4th+Plain+Blvd+Vancouver+WA" target="_blank" rel="noopener" class="location-card__link">Get Directions &rarr;</a></div>
+        <div class="location-card reveal reveal-delay-1" data-city="vancouver"><div class="location-card__city">Vancouver — NE 72nd</div><div class="location-card__addr">3021 NE 72nd Dr, Unit 35, Vancouver WA</div><a href="https://maps.google.com/?q=3021+NE+72nd+Dr+Vancouver+WA" target="_blank" rel="noopener" class="location-card__link">Get Directions &rarr;</a></div>
+        <div class="location-card reveal reveal-delay-2" data-city="woodland"><div class="location-card__city">Woodland</div><div class="location-card__addr">1999 Pacific Ave, Suite F, Woodland WA 98674</div><a href="https://maps.google.com/?q=1999+Pacific+Ave+Woodland+WA" target="_blank" rel="noopener" class="location-card__link">Get Directions &rarr;</a></div>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="locations-phone-callout">
+    <p>Questions? Call any location: <a href="tel:9713566866">(971) 356-6866</a></p>
+  </div>
+
+  <section class="delivery-cta-band">
+    <div class="wrap">
+      <p class="label reveal">Can't Make It In?</p>
+      <h2 class="reveal reveal-delay-1">Same-Day Delivery<br /><span class="text-accent">Is One Click Away.</span></h2>
+      <p class="reveal reveal-delay-2" style="max-width:420px;margin:16px auto 40px;">We deliver to your door in 10 locations across Oregon and Washington. Same day. No minimum.</p>
+      <a href="delivery.html" class="btn btn--primary reveal reveal-delay-3">See Delivery Zones &rarr;</a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__top">
+      <div><div class="footer__brand-logo"><img src="img/hop-logo.png" alt="House of Pipes" class="hop-logo" /></div><p class="footer__tagline">Oregon's most trusted smoke shop for over 18 years. 26 locations. Same-day delivery.</p><div class="footer__sms"><p class="footer__sms-label">Get weekly deals by text</p><div class="footer__sms-row"><input type="tel" class="footer__sms-input" placeholder="Your phone number" inputmode="numeric" /><button class="footer__sms-btn">Text Me Deals</button></div><p class="footer__sms-fine">No spam. Text STOP to opt out. 21+ only.</p></div><div class="footer__social"></div></div>
+      <div class="footer__col"><h5>Shop</h5><ul><li><a href="products.html">All Products</a></li><li><a href="#" data-shop="main">Puffco</a></li><li><a href="#" data-shop="main">Vapes</a></li><li><a href="#" data-shop="main">Water Pipes</a></li></ul></div>
+      <div class="footer__col"><h5>Visit</h5><ul><li><a href="locations.html">All Locations</a></li><li><a href="delivery.html">Delivery</a></li><li><a href="about.html">About</a></li></ul></div>
+      <div class="footer__col"><h5>Info</h5><ul><li><a href="tel:9713566866">(971) 356-6866</a></li><li><a href="mailto:info@houseofpipes.com">info@houseofpipes.com</a></li><li style="color:var(--muted);font-size:13px;margin-top:8px;">Mon–Sun: 9AM–10PM</li></ul></div>
+    </div>
+    <div class="footer__bottom"><p class="footer__copy">&copy; <span id="yr"></span> House of Pipes.</p><span class="footer__age">&#10003; 21+ Only</span></div>
+  </div>
+</footer>
+
+<div class="drawer-overlay" id="drawer-overlay"></div>
+<div class="cart-drawer" id="cart-drawer">
+  <div class="cart-drawer__head">
+    <span class="cart-drawer__title">Shop House of Pipes</span>
+    <button class="cart-drawer__close" id="drawer-close">&times;</button>
+  </div>
+  <div class="cart-drawer__zone-bar" id="drawer-zone-bar" style="display:none;"></div>
+  <div class="cart-drawer__body">
+    <div class="cart-drawer__loading" id="cart-loading"><div class="spinner"></div><p>Loading store...</p></div>
+    <iframe id="cart-iframe" class="cart-drawer__iframe" src="" title="House of Pipes Shop" sandbox="allow-same-origin allow-scripts allow-forms allow-popups allow-top-navigation-by-user-activation"></iframe>
+  </div>
+  <div class="cart-drawer__footer"><p>Powered by House of Pipes &nbsp;|&nbsp; 21+ Only &nbsp;|&nbsp; Secure Checkout</p></div>
+</div>
+
+<div id="page-transition" class="page-transition"></div>
+<script src="js/main.js"></script>
+<div class="mobile-sticky-cta" id="mobile-sticky-cta">
+  <button class="mobile-sticky-cta__btn mobile-sticky-cta__btn--primary" data-shop="main">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+    Shop Now
+  </button>
+  <a class="mobile-sticky-cta__btn mobile-sticky-cta__btn--ghost" href="delivery.html">Get It Delivered</a>
+</div>
+</body>
+</html>

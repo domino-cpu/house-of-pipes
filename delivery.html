@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Same-Day Delivery — House of Pipes</title>
+  <meta name="description" content="Same-day smoke shop delivery in 10 locations across Oregon and Washington. Order online, get it today." />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="img/hop-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/main.css" />
+  <meta property="og:title" content="Same-Day Delivery — House of Pipes" />
+  <meta property="og:description" content="Order by 3PM and get your order today. No minimum. 10 delivery zones across Oregon & Washington." />
+  <meta property="og:image" content="https://house-of-pipes.vercel.app/img/og-image.png" />
+  <meta property="og:image:width" content="1536" />
+  <meta property="og:image:height" content="1024" />
+  <meta name="twitter:image" content="https://house-of-pipes.vercel.app/img/og-image.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://house-of-pipes.vercel.app/delivery.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <style>
+    .delivery-hero {
+      min-height: 70vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background: var(--black);
+      position: relative;
+      overflow: hidden;
+      padding: clamp(100px,14vw,180px) var(--px) clamp(80px,10vw,120px);
+      border-bottom: 1px solid var(--border);
+    }
+    .delivery-hero__glow {
+      position: absolute;
+      width: 900px; height: 900px;
+      background: radial-gradient(circle, rgba(230,0,35,0.08) 0%, transparent 65%);
+      border-radius: 50%;
+      top: 50%; left: 50%;
+      transform: translate(-50%,-50%);
+      pointer-events: none;
+    }
+    .delivery-hero__content { position: relative; z-index: 1; max-width: 720px; margin: 0 auto; text-align: center; }
+    .delivery-hero h1 { margin-bottom: 24px; }
+    .delivery-hero p { font-size: 18px; line-height: 1.8; margin-bottom: 40px; max-width: 500px; margin-left: auto; margin-right: auto; }
+    .delivery-hero__ctas { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; }
+
+    .how-it-works {
+      padding: var(--section) var(--px);
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+    .how-it-works__header { text-align: center; margin-bottom: 64px; }
+    .how-it-works__header .label { margin-bottom: 16px; }
+    .steps-row {
+      display: grid;
+      grid-template-columns: 1fr 40px 1fr 40px 1fr;
+      align-items: start;
+      gap: 0;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .step-arrow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-top: 36px;
+      color: var(--accent);
+      opacity: 0.4;
+      font-size: 20px;
+    }
+    .step {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 40px 32px;
+      text-align: center;
+    }
+    .step__num {
+      font-family: var(--font-display);
+      font-size: 48px;
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 1;
+      margin-bottom: 16px;
+    }
+    .step h4 { font-size: 18px; margin-bottom: 10px; }
+    .step p { font-size: 14px; }
+
+    .zones-section {
+      padding: var(--section) var(--px);
+    }
+    .zones-section__header { margin-bottom: 56px; text-align: center; }
+    .zones-section__header .label { margin-bottom: 16px; }
+    .zones-section__header p { max-width: 480px; margin: 16px auto 0; }
+    .zones-full-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2px;
+      margin-bottom: 56px;
+    }
+    .zone-full-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 36px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+      gap: 24px;
+    }
+    .zone-full-card:hover {
+      border-color: var(--accent);
+      background: rgba(230,0,35,0.03);
+    }
+    .zone-full-card__info {}
+    .zone-full-card__city {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+    .zone-full-card__addr { font-size: 14px; color: var(--muted); }
+    .zone-full-card__btn {
+      flex-shrink: 0;
+      font-family: var(--font-display);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      padding: 12px 24px;
+      white-space: nowrap;
+      transition: all 0.2s;
+    }
+    .zone-full-card:hover .zone-full-card__btn {
+      background: var(--accent);
+      color: var(--black);
+    }
+
+    .delivery-faq {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: var(--section) var(--px);
+    }
+    .faq-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2px;
+      margin-top: 56px;
+    }
+    .faq-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 32px;
+    }
+    .faq-item h4 { font-size: 16px; margin-bottom: 12px; }
+    .faq-item p { font-size: 14px; line-height: 1.7; }
+
+    @media (max-width: 900px) {
+      .steps-row { grid-template-columns: 1fr; }
+      .step-arrow { display: none; }
+      .zones-full-grid { grid-template-columns: 1fr; }
+      .faq-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .zone-full-card { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body class="no-scroll">
+
+<div id="age-gate" class="age-gate">
+  <div class="age-gate__box">
+    <div class="age-gate__logo"><img src="img/hop-logo.png" alt="House of Pipes" class="hop-logo" /></div>
+    <div class="age-gate__divider"></div>
+    <h2 class="age-gate__title">Are you 21+?</h2>
+    <p class="age-gate__sub">You must be 21 years or older to enter this site.</p>
+    <div class="age-gate__btns"><button id="age-yes" class="age-gate__yes">Yes, I'm 21+</button><button id="age-no" class="age-gate__no">No, Exit</button></div>
+    <p class="age-gate__legal">By entering you agree to our Terms of Service. Nicotine products are addictive.</p>
+  </div>
+</div>
+
+<div class="bar">
+  <span class="bar__msg bar__msg--active">Same-day delivery in 10 locations &mdash; <a href="#zones">See Zones &rarr;</a></span>
+  <span class="bar__msg">Authorized Puffco Dealer &mdash; <a href="products.html">Shop Puffco &rarr;</a></span>
+  <span class="bar__msg">4.9&#9733; across 3,159 Google Reviews</span>
+</div>
+
+<nav class="nav nav--scrolled" id="nav">
+  <div class="wrap nav__inner">
+    <a href="index.html" class="nav__logo"><img src="img/hop-logo.png" alt="House of Pipes" class="hop-logo" /></a>
+    <ul class="nav__links">
+      <li><a href="products.html">Products</a></li>
+      <li><a href="locations.html">Locations</a></li>
+      <li><a href="delivery.html" style="color:var(--accent);">Delivery</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+    <div class="nav__right">
+      <button class="nav__cart-btn" data-shop="main">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        Shop Now
+      </button>
+      <button class="nav__hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<div class="mobile-nav" id="mobile-nav">
+  <ul class="mobile-nav__links">
+    <li><a href="products.html">Products</a></li>
+    <li><a href="locations.html">Locations</a></li>
+    <li><a href="delivery.html">Delivery</a></li>
+    <li><a href="about.html">About</a></li>
+  </ul>
+  <div class="mobile-nav__cta"><button class="btn btn--primary" style="width:100%;justify-content:center;" data-shop="main">Shop Now</button></div>
+</div>
+
+<main class="page">
+
+  <section class="delivery-hero">
+    <div class="delivery-hero__glow"></div>
+    <div class="wrap">
+      <div class="delivery-hero__content">
+        <p class="label reveal">Oregon &amp; Washington</p>
+        <h1 class="reveal reveal-delay-1">Order Now.<br /><span class="text-accent">At Your Door</span><br />Today.</h1>
+        <p class="reveal reveal-delay-2">Premium smoking essentials delivered same-day to 10 locations across Oregon and Washington. No waiting a week.</p>
+        <div class="delivery-hook__badges reveal reveal-delay-2" style="justify-content:center;">
+          <span class="delivery-badge">&#10003; No minimum order</span>
+          <span class="delivery-badge">&#10003; 1&#8211;3 hour delivery</span>
+          <span class="delivery-badge">&#10003; Order by 3PM &middot; At your door today</span>
+        </div>
+        <div class="delivery-hero__ctas reveal reveal-delay-3">
+          <button class="btn btn--primary" data-shop="main">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+            Start Your Order
+          </button>
+          <a href="#zones" class="btn btn--ghost">See Delivery Zones &darr;</a>
+        </div>
+
+        <!-- ETA ESTIMATOR -->
+        <div class="eta-estimator reveal" style="margin-left:auto;margin-right:auto;text-align:left;">
+          <p class="eta-estimator__label">Check Your Delivery ETA</p>
+          <div class="eta-estimator__row">
+            <input type="text" id="eta-zip" placeholder="Enter your ZIP code..." inputmode="numeric" maxlength="5" autocomplete="postal-code" />
+            <button class="btn btn--primary" id="eta-btn">Check ETA</button>
+          </div>
+          <div id="eta-result"></div>
+          <p class="eta-cutoff-note">Orders placed after 8PM may be fulfilled the following day.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="how-it-works">
+    <div class="wrap">
+      <div class="how-it-works__header reveal">
+        <p class="label">How It Works</p>
+        <h2>Three Steps.<br />That's It.</h2>
+      </div>
+      <div class="steps-row reveal reveal-delay-1">
+        <div class="step">
+          <div class="step__num">01</div>
+          <h4>Browse the Catalog</h4>
+          <p>Shop our full selection — Puffco, vapes, glass, accessories, and more — from your phone or desktop.</p>
+        </div>
+        <div class="step-arrow">&rarr;</div>
+        <div class="step">
+          <div class="step__num">02</div>
+          <h4>Pick Your Zone</h4>
+          <p>Select from 10 delivery zones. Portland, Salem, Vancouver, Beaverton, and more. If you're in range, we've got you.</p>
+        </div>
+        <div class="step-arrow">&rarr;</div>
+        <div class="step">
+          <div class="step__num">03</div>
+          <h4>Delivered Today</h4>
+          <p>Your order is at your door same day. Because a week-long wait for a disposable vape is genuinely insane.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="zones-section" id="zones">
+    <div class="wrap">
+      <div class="zones-section__header reveal">
+        <p class="label">10 Delivery Zones</p>
+        <h2>Find Your Zone.<br /><span class="text-accent">Order From There.</span></h2>
+        <p style="margin-top:16px;max-width:480px;">Each zone is powered by a local HOP store. Click any zone to open the shop for that location and start your order.</p>
+      </div>
+      <div class="zones-full-grid reveal reveal-delay-1">
+
+        <div class="zone-full-card" data-shop="portland" data-zone-name="Portland NE">
+          <div class="zone-full-card__info">
+            <div class="zone-full-card__city">Portland — NE</div>
+            <div class="zone-full-card__addr">Powered by 925 NE Broadway</div>
+          </div>
+          <span class="zone-full-card__btn">Order Now &rarr;</span>
+        </div>
+
+        <div class="zone-full-card" data-shop="portland" data-zone-name="Portland NW">
+          <div class="zone-full-card__info">
+            <div class="zone-full-card__city">Portland — NW</div>
+            <div class="zone-full-card__addr">Powered by 11080 NW St. Helens Rd</div>
+          </div>
+          <span class="zone-full-card__btn">Order Now &rarr;</span>
+        </div>
+
+        <div class="zone-full-card" data-shop="main" data-zone-name="Beaverton">
+          <div class="zone-full-card__info">
+            <div class="zone-full-card__city">Beaverton</div>
+            <div class="zone-full-card__addr">Powered by 8622 SW Hall Blvd</div>
+          </div>
+          <span class="zone-full-card__btn">Order Now &rarr;</span>
+        </div>
+
+        <div class="zone-full-card" data-shop="hillsboro" data-zone-name="Hillsboro">
+          <div class="zone-full-card__info">
+            <div class="zone-full-card__city">Hillsboro</div>
+            <div class="zone-full-card__addr">Powered by 5121 SE Tualatin Valley Hwy</div>
+          </div>
+          <span class="zone-full-card__btn">Order Now &rarr;</span>
+        </div>
+
+        <div class="zone-full-card" data-shop="gresham" data-zone-name="Gresham">
+          <div class="zone-full-card__info">
+            <div class="zone-full-card__city">Gresham</div>
+            <div class="zone-full-card__addr">Powered by 901 SW Highland Dr</div>
+          </div>
+          <span class="zone-full-card__btn">Order Now &rarr;</span>
+        </div>
+
+        <div class="zone-full-card" data-shop="milwaukie" data-zone-name="Milwaukie">
+          <div class="zone-full-card__info">
+            <div class="zone-full-card__city">Milwaukie</div>
+            <div class="zone-full-card__addr">Powered by 17185 SE McLoughlin Blvd</div>
+          </div>
+          <span class="zone-full-card__btn">Order Now &rarr;</span>
+        </div>
+
+        <div class="zone-full-card" data-shop="salem" data-zone-name="Salem">
+          <div class="zone-full-card__info">
+            <div class="zone-full-card__city">Salem</div>
+            <div class="zone-full-card__addr">Powered by 605 Lancaster Dr NE</div>
+          </div>
+          <span class="zone-full-card__btn">Order Now &rarr;</span>
+        </div>
+
+        <div class="zone-full-card" data-shop="main" data-zone-name="Seaside">
+          <div class="zone-full-card__info">
+            <div class="zone-full-card__city">Seaside</div>
+            <div class="zone-full-card__addr">Powered by S Roosevelt Dr</div>
+          </div>
+          <span class="zone-full-card__btn">Order Now &rarr;</span>
+        </div>
+
+        <div class="zone-full-card" data-shop="main" data-zone-name="Vancouver WA">
+          <div class="zone-full-card__info">
+            <div class="zone-full-card__city">Vancouver, WA</div>
+            <div class="zone-full-card__addr">Powered by 3021 NE 72nd Dr</div>
+          </div>
+          <span class="zone-full-card__btn">Order Now &rarr;</span>
+        </div>
+
+        <div class="zone-full-card" data-shop="wilsonville" data-zone-name="Wilsonville">
+          <div class="zone-full-card__info">
+            <div class="zone-full-card__city">Wilsonville</div>
+            <div class="zone-full-card__addr">Powered by 8750 SW Citizens Dr</div>
+          </div>
+          <span class="zone-full-card__btn">Order Now &rarr;</span>
+        </div>
+
+      </div>
+
+      <div style="text-align:center;" class="reveal">
+        <p style="margin-bottom:24px;">Don't see your city? We have <strong style="color:var(--text);">26 locations</strong> — find the store nearest you.</p>
+        <a href="locations.html" class="btn btn--outline">View All Locations &rarr;</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="delivery-faq">
+    <div class="wrap">
+      <div class="reveal">
+        <p class="label">Common Questions</p>
+        <h2>Delivery FAQ</h2>
+      </div>
+      <div class="faq-grid reveal reveal-delay-1">
+        <div class="faq-item">
+          <h4>How fast is same-day delivery?</h4>
+          <p>Most orders are delivered within 1–3 hours of placing your order, depending on your location and order volume. We'll keep you updated with real-time tracking via our delivery partner.</p>
+        </div>
+        <div class="faq-item">
+          <h4>Is there a minimum order for delivery?</h4>
+          <p>No minimum order required. Order what you need, when you need it — no pressure to hit a threshold.</p>
+        </div>
+        <div class="faq-item">
+          <h4>What ID do I need?</h4>
+          <p>You must be 21+ with a valid government-issued photo ID. Our delivery drivers verify age at the door, no exceptions.</p>
+        </div>
+        <div class="faq-item">
+          <h4>Can I track my order?</h4>
+          <p>Yes. Once your order is confirmed through our delivery platform, you'll receive real-time tracking so you know exactly when your order arrives.</p>
+        </div>
+        <div class="faq-item">
+          <h4>What if my city isn't listed?</h4>
+          <p>We're constantly expanding. If you're not in a delivery zone yet, visit one of our 26 stores — there's likely one near you.</p>
+        </div>
+        <div class="faq-item">
+          <h4>What products are available for delivery?</h4>
+          <p>Most of our catalog is available for delivery — vapes, glass, tobacco, accessories, and more. Some regulated products may have restrictions by zone.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__top">
+      <div><div class="footer__brand-logo"><img src="img/hop-logo.png" alt="House of Pipes" class="hop-logo" /></div><p class="footer__tagline">Oregon's most trusted smoke shop for over 18 years. 26 locations. Same-day delivery.</p><div class="footer__sms"><p class="footer__sms-label">Get weekly deals by text</p><div class="footer__sms-row"><input type="tel" class="footer__sms-input" placeholder="Your phone number" inputmode="numeric" /><button class="footer__sms-btn">Text Me Deals</button></div><p class="footer__sms-fine">No spam. Text STOP to opt out. 21+ only.</p></div><div class="footer__social"></div></div>
+      <div class="footer__col"><h5>Shop</h5><ul><li><a href="products.html">All Products</a></li><li><a href="#" data-shop="main">Puffco</a></li><li><a href="#" data-shop="main">Vapes</a></li><li><a href="#" data-shop="main">Water Pipes</a></li></ul></div>
+      <div class="footer__col"><h5>Visit</h5><ul><li><a href="locations.html">All Locations</a></li><li><a href="delivery.html">Delivery</a></li><li><a href="about.html">About</a></li></ul></div>
+      <div class="footer__col"><h5>Info</h5><ul><li><a href="tel:9713566866">(971) 356-6866</a></li><li><a href="mailto:info@houseofpipes.com">info@houseofpipes.com</a></li><li style="color:var(--muted);font-size:13px;margin-top:8px;">Mon–Sun: 9AM–10PM</li></ul></div>
+    </div>
+    <div class="footer__bottom"><p class="footer__copy">&copy; <span id="yr"></span> House of Pipes.</p><span class="footer__age">&#10003; 21+ Only</span></div>
+  </div>
+</footer>
+
+<div class="drawer-overlay" id="drawer-overlay"></div>
+<div class="cart-drawer" id="cart-drawer">
+  <div class="cart-drawer__head">
+    <span class="cart-drawer__title">Shop House of Pipes</span>
+    <button class="cart-drawer__close" id="drawer-close">&times;</button>
+  </div>
+  <div class="cart-drawer__zone-bar" id="drawer-zone-bar" style="display:none;"></div>
+  <div class="cart-drawer__body">
+    <div class="cart-drawer__loading" id="cart-loading"><div class="spinner"></div><p>Loading store...</p></div>
+    <iframe id="cart-iframe" class="cart-drawer__iframe" src="" title="House of Pipes Shop" sandbox="allow-same-origin allow-scripts allow-forms allow-popups allow-top-navigation-by-user-activation"></iframe>
+  </div>
+  <div class="cart-drawer__footer"><p>Powered by House of Pipes &nbsp;|&nbsp; 21+ Only &nbsp;|&nbsp; Secure Checkout</p></div>
+</div>
+
+<div id="page-transition" class="page-transition"></div>
+<script src="js/main.js"></script>
+<div class="mobile-sticky-cta" id="mobile-sticky-cta">
+  <button class="mobile-sticky-cta__btn mobile-sticky-cta__btn--primary" data-shop="main">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+    Shop Now
+  </button>
+  <a class="mobile-sticky-cta__btn mobile-sticky-cta__btn--ghost" href="delivery.html">Get It Delivered</a>
+</div>
+</body>
+</html>

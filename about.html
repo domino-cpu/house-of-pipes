@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About — House of Pipes</title>
+  <meta name="description" content="18 years building Oregon's most trusted smoke shop. Learn the story behind House of Pipes." />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="img/hop-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/main.css" />
+  <meta property="og:title" content="About Us — House of Pipes" />
+  <meta property="og:description" content="18 years. 26 stores. Oregon's most trusted smoke shop since 2008. Built on knowledge, quality, and community." />
+  <meta property="og:image" content="https://house-of-pipes.vercel.app/img/og-image.png" />
+  <meta property="og:image:width" content="1536" />
+  <meta property="og:image:height" content="1024" />
+  <meta name="twitter:image" content="https://house-of-pipes.vercel.app/img/og-image.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://house-of-pipes.vercel.app/about.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <style>
+    .about-hero {
+      min-height: 80vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: stretch;
+      border-bottom: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+    }
+    .about-hero__left {
+      display: flex;
+      align-items: flex-end;
+      padding: clamp(120px,14vw,200px) clamp(20px,5vw,80px) clamp(80px,10vw,120px);
+      position: relative;
+      z-index: 1;
+    }
+    .about-hero__bg {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 30% 60%, rgba(230,0,35,0.07) 0%, transparent 60%);
+    }
+    .about-hero__content { position: relative; z-index: 1; }
+    .about-hero__content .label { margin-bottom: 20px; }
+    .about-hero__content h1 { margin-bottom: 32px; }
+    .about-hero__content p { font-size: clamp(17px,2vw,20px); line-height: 1.75; max-width: 520px; color: rgba(237,233,227,0.75); }
+    .about-hero__image {
+      position: relative;
+      overflow: hidden;
+    }
+    .about-hero__image img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      opacity: 0.85;
+    }
+    .about-hero__image::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to right, var(--black) 0%, transparent 30%),
+                  linear-gradient(to bottom, rgba(9,9,9,0.3) 0%, transparent 30%);
+    }
+
+    .about-mission {
+      padding: var(--section) var(--px);
+      border-bottom: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+    }
+    .about-mission__bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('https://assets.cdn.filesafe.space/od1vIzxWwbmQRE7xrqvt/media/69a13cd795735c602482e865.webp');
+      background-size: cover;
+      background-position: center;
+      opacity: 0.12;
+    }
+    .about-mission__bg-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, var(--black) 0%, transparent 50%, var(--black) 100%);
+    }
+    .about-mission__inner {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+    .about-mission__visual {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2px;
+    }
+    .about-mission__tile {
+      aspect-ratio: 1;
+      background: rgba(17,17,17,0.85);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 32px;
+      backdrop-filter: blur(4px);
+    }
+    .about-mission__tile--accent { background: rgba(230,0,35,0.1); border-color: rgba(230,0,35,0.3); }
+    .about-mission__tile-num {
+      font-family: var(--font-display);
+      font-size: clamp(32px,5vw,56px);
+      font-weight: 800;
+      color: var(--accent);
+      text-align: center;
+      line-height: 1;
+    }
+    .about-mission__tile-label {
+      font-family: var(--font-display);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 8px;
+      text-align: center;
+    }
+    .about-mission__text .label { margin-bottom: 20px; }
+    .about-mission__text h2 { margin-bottom: 24px; }
+    .about-mission__text p { font-size: 17px; line-height: 1.8; margin-bottom: 20px; }
+
+    .about-values {
+      padding: var(--section) var(--px);
+    }
+    .about-values__header { text-align: center; margin-bottom: 64px; }
+    .about-values__header .label { margin-bottom: 16px; }
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+    }
+    .value-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 48px 40px;
+    }
+    .value-card__icon {
+      width: 48px; height: 48px;
+      margin-bottom: 24px;
+      color: var(--accent);
+    }
+    .value-card h4 { font-size: 20px; margin-bottom: 14px; }
+    .value-card p { font-size: 15px; line-height: 1.75; }
+
+    .about-puffco {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: var(--section) var(--px);
+    }
+    .about-puffco__inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+    .about-puffco__text .label { margin-bottom: 20px; }
+    .about-puffco__text h2 { margin-bottom: 24px; }
+    .about-puffco__text p { font-size: 17px; line-height: 1.8; margin-bottom: 20px; }
+    .about-puffco__visual {
+      position: relative;
+      overflow: hidden;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      min-height: 480px;
+    }
+    .about-puffco__visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+      transition: transform 0.6s ease;
+    }
+    .about-puffco__visual:hover img { transform: scale(1.03); }
+    .about-puffco__visual::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(9,9,9,0.7) 0%, transparent 50%);
+    }
+    .about-puffco__badge-overlay {
+      position: absolute;
+      bottom: 28px;
+      left: 28px;
+      z-index: 2;
+      background: rgba(9,9,9,0.85);
+      border: 1px solid rgba(230,0,35,0.4);
+      padding: 14px 20px;
+      backdrop-filter: blur(8px);
+    }
+    .about-puffco__badge-title {
+      font-family: var(--font-display);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+    .about-puffco__badge-text {
+      font-size: 13px;
+      color: rgba(237,233,227,0.65);
+      line-height: 1.5;
+    }
+
+    .about-culture {
+      padding: var(--section) var(--px);
+    }
+    .about-culture__inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+    }
+    .about-culture__text .label { margin-bottom: 20px; }
+    .about-culture__text h2 { margin-bottom: 24px; }
+    .about-culture__text p { font-size: 17px; line-height: 1.8; margin-bottom: 20px; }
+    .culture-pillars { display: flex; flex-direction: column; gap: 2px; }
+    .culture-pillar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 24px 28px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    .culture-pillar__num {
+      font-family: var(--font-display);
+      font-size: 32px;
+      font-weight: 800;
+      color: rgba(230,0,35,0.25);
+      line-height: 1;
+      flex-shrink: 0;
+      width: 40px;
+    }
+    .culture-pillar__text h5 {
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+    .culture-pillar__text p { font-size: 13px; color: var(--muted); }
+
+    .about-cta {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: var(--section) var(--px);
+      text-align: center;
+    }
+    .about-cta .label { margin-bottom: 16px; }
+    .about-cta h2 { margin-bottom: 16px; }
+    .about-cta p { max-width: 440px; margin: 0 auto 40px; }
+    .about-cta__btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+
+    @media (max-width: 900px) {
+      .about-hero { grid-template-columns: 1fr; }
+      .about-hero__image { display: none; }
+      .about-hero__left {
+        padding-top: clamp(100px,18vw,160px);
+        justify-content: center;
+        text-align: center;
+      }
+      .about-hero__content p { max-width: 100%; }
+      .about-hero__content .label { justify-content: center; }
+      .about-mission__inner { grid-template-columns: 1fr; gap: 48px; }
+      .about-puffco__inner { grid-template-columns: 1fr; gap: 40px; }
+      .about-culture__inner { grid-template-columns: 1fr; gap: 40px; }
+      .values-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body class="no-scroll">
+
+<div id="age-gate" class="age-gate">
+  <div class="age-gate__box">
+    <div class="age-gate__logo"><img src="img/hop-logo.png" alt="House of Pipes" class="hop-logo" /></div>
+    <div class="age-gate__divider"></div>
+    <h2 class="age-gate__title">Are you 21+?</h2>
+    <p class="age-gate__sub">You must be 21 years or older to enter this site.</p>
+    <div class="age-gate__btns"><button id="age-yes" class="age-gate__yes">Yes, I'm 21+</button><button id="age-no" class="age-gate__no">No, Exit</button></div>
+    <p class="age-gate__legal">By entering you agree to our Terms of Service. Nicotine products are addictive.</p>
+  </div>
+</div>
+
+<div class="bar">
+  <span class="bar__msg bar__msg--active">Same-day delivery in 10 locations &mdash; <a href="delivery.html">Order Now &rarr;</a></span>
+  <span class="bar__msg">Authorized Puffco Dealer &mdash; <a href="products.html">Shop Puffco &rarr;</a></span>
+  <span class="bar__msg">4.9&#9733; across 3,159 Google Reviews</span>
+</div>
+
+<nav class="nav nav--scrolled" id="nav">
+  <div class="wrap nav__inner">
+    <a href="index.html" class="nav__logo"><img src="img/hop-logo.png" alt="House of Pipes" class="hop-logo" /></a>
+    <ul class="nav__links">
+      <li><a href="products.html">Products</a></li>
+      <li><a href="locations.html">Locations</a></li>
+      <li><a href="delivery.html">Delivery</a></li>
+      <li><a href="about.html" style="color:var(--accent);">About</a></li>
+    </ul>
+    <div class="nav__right">
+      <button class="nav__cart-btn" data-shop="main">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        Shop Now
+      </button>
+      <button class="nav__hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<div class="mobile-nav" id="mobile-nav">
+  <ul class="mobile-nav__links">
+    <li><a href="products.html">Products</a></li>
+    <li><a href="locations.html">Locations</a></li>
+    <li><a href="delivery.html">Delivery</a></li>
+    <li><a href="about.html">About</a></li>
+  </ul>
+  <div class="mobile-nav__cta"><button class="btn btn--primary" style="width:100%;justify-content:center;" data-shop="main">Shop Now</button></div>
+</div>
+
+<main class="page">
+
+  <!-- HERO -->
+  <section class="about-hero">
+    <div class="about-hero__bg"></div>
+    <div class="about-hero__left">
+      <div class="about-hero__content">
+        <p class="label reveal">House of Pipes — Est. 2008</p>
+        <h1 class="reveal reveal-delay-1">Built on Trust.<br /><span class="text-accent">18 Years</span><br />Running.</h1>
+        <p class="reveal reveal-delay-2">We started as one store with a simple idea: carry the best products, hire people who actually know them, and treat every customer like they matter. That's still the whole plan.</p>
+      </div>
+    </div>
+    <div class="about-hero__image reveal">
+      <img src="https://assets.cdn.filesafe.space/od1vIzxWwbmQRE7xrqvt/media/698be6e67f6dcf7edff3d720.webp" alt="House of Pipes" />
+    </div>
+  </section>
+
+  <!-- MISSION -->
+  <section class="about-mission">
+    <div class="about-mission__bg"></div>
+    <div class="about-mission__bg-overlay"></div>
+    <div class="wrap">
+      <div class="about-mission__inner">
+        <div class="about-mission__visual reveal">
+          <div class="about-mission__tile about-mission__tile--accent">
+            <div>
+              <div class="about-mission__tile-num">18+</div>
+              <div class="about-mission__tile-label">Years</div>
+            </div>
+          </div>
+          <div class="about-mission__tile">
+            <div>
+              <div class="about-mission__tile-num">26</div>
+              <div class="about-mission__tile-label">Stores</div>
+            </div>
+          </div>
+          <div class="about-mission__tile">
+            <div>
+              <div class="about-mission__tile-num">4.9</div>
+              <div class="about-mission__tile-label">Stars</div>
+            </div>
+          </div>
+          <div class="about-mission__tile about-mission__tile--accent">
+            <div>
+              <div class="about-mission__tile-num">100+</div>
+              <div class="about-mission__tile-label">Brands</div>
+            </div>
+          </div>
+        </div>
+        <div class="about-mission__text reveal reveal-delay-1">
+          <p class="label">Who We Are</p>
+          <h2>Not Just Another<br /><span class="text-accent">Smoke Shop.</span></h2>
+          <p>House of Pipes started in Oregon and grew through word of mouth — one satisfied customer at a time. We didn't build 26 locations through aggressive marketing. We built them by being the shop people trust and return to.</p>
+          <p>Every manager in every location is personally accountable for the experience in that store. That's not a policy — it's the culture we've built over 18 years, and it's what separates us from every chain that followed.</p>
+          <p>We carry glass art from local Oregon blowers and international artists. We're one of the few authorized Puffco retailers in the state. And we have 4.9 stars across 26 locations because we take that seriously.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TIMELINE -->
+  <section style="padding: var(--section) var(--px); border-bottom: 1px solid var(--border);">
+    <div class="wrap">
+      <div class="about-timeline reveal">
+        <h3 class="about-timeline__title">The Road Here</h3>
+        <div class="about-timeline__items">
+          <div class="about-timeline__item">
+            <span class="about-timeline__year">2008</span>
+            <p class="about-timeline__desc">First store opens in Portland</p>
+          </div>
+          <div class="about-timeline__item">
+            <span class="about-timeline__year">2012</span>
+            <p class="about-timeline__desc">Expanded to 5 Portland metro locations</p>
+          </div>
+          <div class="about-timeline__item">
+            <span class="about-timeline__year">2016</span>
+            <p class="about-timeline__desc">Coastal expansion — Eugene, Salem, Seaside</p>
+          </div>
+          <div class="about-timeline__item">
+            <span class="about-timeline__year">2020</span>
+            <p class="about-timeline__desc">Crossed into Washington state</p>
+          </div>
+          <div class="about-timeline__item">
+            <span class="about-timeline__year">2026</span>
+            <p class="about-timeline__desc">26 locations. Oregon's most trusted smoke shop.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VALUES -->
+  <section class="about-values">
+    <div class="wrap">
+      <div class="about-values__header reveal">
+        <p class="label">What We Stand For</p>
+        <h2>The Three Things<br />We Don't Compromise On.</h2>
+      </div>
+      <div class="values-grid">
+        <div class="value-card reveal">
+          <svg class="value-card__icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M24 4 L30 16 L44 18 L34 28 L36 42 L24 36 L12 42 L14 28 L4 18 L18 16 Z"/>
+          </svg>
+          <h4>Product Quality</h4>
+          <p>We don't put something on the shelf because a rep pitched it well. Every brand we carry has been vetted by people who actually use these products. If it's not something we'd recommend to a friend, it's not in the store.</p>
+        </div>
+        <div class="value-card reveal reveal-delay-1">
+          <svg class="value-card__icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="24" cy="20" r="8"/>
+            <path d="M8 40 C8 32 14 28 24 28 C34 28 40 32 40 40"/>
+            <path d="M32 14 L36 10 M36 10 L40 6"/>
+            <circle cx="38" cy="8" r="3"/>
+          </svg>
+          <h4>Staff Expertise</h4>
+          <p>Our people know their products. Not because they read a pamphlet but because we invest in training and hire people who are genuinely passionate about the culture. Walk in with a question — walk out with an answer.</p>
+        </div>
+        <div class="value-card reveal reveal-delay-2">
+          <svg class="value-card__icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M6 24 C6 14 14 6 24 6 C34 6 42 14 42 24 C42 34 34 42 24 42 C14 42 6 34 6 24"/>
+            <path d="M16 24 L22 30 L32 18"/>
+          </svg>
+          <h4>Community First</h4>
+          <p>We're woven into the neighborhoods we operate in. From Portland to the coast, we show up as local first — not as a franchise. Our stores reflect the communities they serve, and that's intentional.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PUFFCO PARTNERSHIP -->
+  <section class="about-puffco">
+    <div class="wrap">
+      <div class="about-puffco__inner">
+        <div class="about-puffco__text reveal">
+          <p class="label">Authorized Retailer</p>
+          <h2>Oregon's Home<br />For <span class="text-accent">Puffco.</span></h2>
+          <p>Puffco is the most respected brand in premium concentrate hardware. Being an authorized retailer isn't just a status — it means full warranty support, authentic product, and staff who are trained directly by Puffco.</p>
+          <p>When you buy Puffco from us, you're buying it right. No gray market hardware, no voided warranties, no guessing if it's the real thing.</p>
+          <button class="btn btn--primary" data-shop="main">Shop Puffco &rarr;</button>
+        </div>
+        <div class="about-puffco__visual reveal reveal-delay-1">
+          <img src="https://assets.cdn.filesafe.space/od1vIzxWwbmQRE7xrqvt/media/698be6e67f6dcf7edff3d720.webp" alt="Puffco at House of Pipes" />
+          <div class="about-puffco__badge-overlay">
+            <div class="about-puffco__badge-title">Authorized Puffco Retailer</div>
+            <div class="about-puffco__badge-text">Real hardware. Real warranty. Real support.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CULTURE -->
+  <section class="about-culture">
+    <div class="wrap">
+      <div class="about-culture__inner">
+        <div class="about-culture__text reveal">
+          <p class="label">Our Culture</p>
+          <h2>What Makes<br /><span class="text-accent">HOP</span> Different.</h2>
+          <p>Most smoke shops are transactional. You walk in, grab what you need, leave. We built something different — a place where the staff actually care, the shelves are actually curated, and the experience is actually consistent whether you're in Portland or Astoria.</p>
+          <p>We feature glass art from local Oregon artists alongside internationally recognized glassblowers. Not because it's good marketing — because glass is an art form and deserves to be treated like one.</p>
+          <p>That's the culture at HOP. And it's taken 18 years to build it the right way.</p>
+        </div>
+        <div class="culture-pillars reveal reveal-delay-1">
+          <div class="culture-pillar">
+            <div class="culture-pillar__num">01</div>
+            <div class="culture-pillar__text">
+              <h5>Local Glass Art</h5>
+              <p>Pieces from Oregon blowers and international artists, curated for quality and craft.</p>
+            </div>
+          </div>
+          <div class="culture-pillar">
+            <div class="culture-pillar__num">02</div>
+            <div class="culture-pillar__text">
+              <h5>Hands-On Management</h5>
+              <p>Every location has a manager who is accountable for your experience, personally.</p>
+            </div>
+          </div>
+          <div class="culture-pillar">
+            <div class="culture-pillar__num">03</div>
+            <div class="culture-pillar__text">
+              <h5>Same-Day Delivery</h5>
+              <p>Because convenience shouldn't mean compromise. Full catalog. Your door. Today.</p>
+            </div>
+          </div>
+          <div class="culture-pillar">
+            <div class="culture-pillar__num">04</div>
+            <div class="culture-pillar__text">
+              <h5>No Filler Brands</h5>
+              <p>100+ brands on our shelves. Every one of them earned that spot.</p>
+            </div>
+          </div>
+          <div class="culture-pillar">
+            <div class="culture-pillar__num">05</div>
+            <div class="culture-pillar__text">
+              <h5>4.9 Stars — Earned</h5>
+              <p>Across 26 locations. Not a marketing number. 18 years of consistent service.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="about-cta">
+    <div class="wrap">
+      <p class="label reveal">Ready?</p>
+      <h2 class="reveal reveal-delay-1">Find Your Store.<br /><span class="text-accent">Or Order Right Now.</span></h2>
+      <p class="reveal reveal-delay-2">26 locations across Oregon and Washington. Same-day delivery in 10 zones. Whatever you need, we've got it.</p>
+      <div class="about-cta__btns reveal reveal-delay-3">
+        <button class="btn btn--primary" data-shop="main">Shop Now</button>
+        <a href="locations.html" class="btn btn--ghost">Find a Store &rarr;</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="about-instagram reveal">
+    <div class="wrap">
+      <p class="label">@HOUSEOFPIPES</p>
+      <h2>Follow The Community</h2>
+      <p style="color:var(--muted);margin-bottom:32px;max-width:480px;margin-left:auto;margin-right:auto;">Behind-the-scenes, new arrivals, and the culture we're building — one store at a time.</p>
+      <a href="https://www.instagram.com/houseofpipes/" target="_blank" rel="noopener" class="btn btn--outline">Follow @houseofpipes &rarr;</a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__top">
+      <div><div class="footer__brand-logo"><img src="img/hop-logo.png" alt="House of Pipes" class="hop-logo" /></div><p class="footer__tagline">Oregon's most trusted smoke shop for over 18 years. 26 locations. Same-day delivery.</p><div class="footer__sms"><p class="footer__sms-label">Get weekly deals by text</p><div class="footer__sms-row"><input type="tel" class="footer__sms-input" placeholder="Your phone number" inputmode="numeric" /><button class="footer__sms-btn">Text Me Deals</button></div><p class="footer__sms-fine">No spam. Text STOP to opt out. 21+ only.</p></div><div class="footer__social"></div></div>
+      <div class="footer__col"><h5>Shop</h5><ul><li><a href="products.html">All Products</a></li><li><a href="#" data-shop="main">Puffco</a></li><li><a href="#" data-shop="main">Vapes</a></li><li><a href="#" data-shop="main">Water Pipes</a></li></ul></div>
+      <div class="footer__col"><h5>Visit</h5><ul><li><a href="locations.html">All Locations</a></li><li><a href="delivery.html">Delivery</a></li><li><a href="about.html">About</a></li></ul></div>
+      <div class="footer__col"><h5>Info</h5><ul><li><a href="tel:9713566866">(971) 356-6866</a></li><li><a href="mailto:info@houseofpipes.com">info@houseofpipes.com</a></li><li style="color:var(--muted);font-size:13px;margin-top:8px;">Mon–Sun: 9AM–10PM</li></ul></div>
+    </div>
+    <div class="footer__bottom"><p class="footer__copy">&copy; <span id="yr"></span> House of Pipes.</p><span class="footer__age">&#10003; 21+ Only</span></div>
+  </div>
+</footer>
+
+<div class="drawer-overlay" id="drawer-overlay"></div>
+<div class="cart-drawer" id="cart-drawer">
+  <div class="cart-drawer__head">
+    <span class="cart-drawer__title">Shop House of Pipes</span>
+    <button class="cart-drawer__close" id="drawer-close">&times;</button>
+  </div>
+  <div class="cart-drawer__zone-bar" id="drawer-zone-bar" style="display:none;"></div>
+  <div class="cart-drawer__body">
+    <div class="cart-drawer__loading" id="cart-loading"><div class="spinner"></div><p>Loading store...</p></div>
+    <iframe id="cart-iframe" class="cart-drawer__iframe" src="" title="House of Pipes Shop" sandbox="allow-same-origin allow-scripts allow-forms allow-popups allow-top-navigation-by-user-activation"></iframe>
+  </div>
+  <div class="cart-drawer__footer"><p>Powered by House of Pipes &nbsp;|&nbsp; 21+ Only &nbsp;|&nbsp; Secure Checkout</p></div>
+</div>
+
+<div id="page-transition" class="page-transition"></div>
+<script src="js/main.js"></script>
+<div class="mobile-sticky-cta" id="mobile-sticky-cta">
+  <button class="mobile-sticky-cta__btn mobile-sticky-cta__btn--primary" data-shop="main">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+    Shop Now
+  </button>
+  <a class="mobile-sticky-cta__btn mobile-sticky-cta__btn--ghost" href="delivery.html">Get It Delivered</a>
+</div>
+</body>
+</html>
